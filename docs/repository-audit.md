@@ -16,7 +16,7 @@ The checkout started clean on `main` at `52a56be` (September 2, 2025), matching 
 
 ## Credential handling
 
-`scripts/cookies.json` contained eight nonempty Facebook or Messenger cookie entries, including four associated with session state. Values were never printed or used. The introducing commit, `88d4268`, is reachable from both local refs. Treat those sessions as potentially exposed and revoke them through Meta account controls. The index removal is staged, and the retained local copy is ignored. Existing commits still contain the data. Keep the browser scripts out of the demo, tests, and container builds.
+`scripts/cookies.json` contained eight nonempty Facebook or Messenger cookie entries, including four associated with session state. Values were never printed or used. The introducing commit, `88d4268`, is reachable from both local refs. Treat those sessions as potentially exposed and revoke them through Meta account controls. Commit `60b16b7` removed the file from tracking and added an ignore rule. Existing commits still contain the data. The browser scripts are archived under `legacy/messenger/` and excluded from the demo, tests, and container builds.
 
 ## Baseline procedure
 

@@ -27,23 +27,23 @@ flowchart LR
 - **React** shows job-scoped results and provides browser speech on explicit playback, with text always available. Start with bounded polling of the active job and stop on terminal state. Add SSE if responsiveness or polling overhead warrants it. Keep the local engineering view access-controlled if the application ever leaves local use.
 - **Compose and CI** make real service dependencies reproducible. Bind the public demo entry point to loopback by default, keep the data stores internal, and validate startup with migrations and health checks.
 
-## Proposed layout
+## Repository layout
 
 ```text
 CueVision/
   pool_ai_full/          Existing vision, planner, CLI and FastAPI service
   tests/analysis/        Python behavior and transport tests
   apps/backend/          TypeScript API, worker, migrations and integration tests
-  apps/web/              React workspace, engineering view and browser tests
-  integrations/          Replay simulator and a bounded Android spike
-  legacy/messenger/      Original scripts and legacy Node manifests, without cookies
+    capture/             Browser capture client and original benchmark page
+    dashboard/           React workspace and engineering view
+  legacy/messenger/      Original scripts and legacy Node manifests
   docs/                  Audit, roadmap, contracts and developer setup
   benchmarks/            Workloads, scripts and recorded measurements
   compose.yaml
   .github/workflows/
 ```
 
-Keep the existing sample path through the baseline and stabilization. When relocating the Messenger code, preserve its attribution and exclude it from modern workspace installs and container builds.
+The original sample remains at `sample_pool_table1.jpg`. The archived Messenger code sits outside the modern install and Docker build contexts.
 
 ## Service contracts
 
@@ -63,7 +63,8 @@ Keep the existing sample path through the baseline and stabilization. When reloc
 | 5. Dashboard | Completed | Built the React workspace and engineering view using session-scoped history, job timings, worker heartbeats, capture-source activity, and bounded request diagnostics. Five Chrome tests passed against Compose, including mobile layout, saved artifacts, unavailable telemetry, no-shot and failed jobs, and stale-response suppression. See the [dashboard guide](dashboard.md). |
 | 6. Performance | Completed | Commit notifications wake dispatch and the React workspace polls active jobs sooner. Equivalent browser workloads cut median time to advice by about 71%, with identical results across all 72 captures per run. A capture succeeded after the PostgreSQL listener was disconnected, and the pushed commit passed the full recovery and browser suites on GitHub Actions. See the [benchmark](../benchmarks/workspace.md). |
 | 7. Reproducibility | In progress | Implementation and local verification complete. Pinned container images, added TCP and worker readiness probes, isolated the pipeline network, validated startup settings, and added a CI startup test. Uncached builds and all 39 tests passed in an isolated checkout with fresh volumes. GitHub Actions passed for the preceding commit. The updated workflow awaits its first GitHub run. |
-| 8. Portfolio review | Pending | Complete README, attribution, architecture and setup instructions. Capture actual screenshots and a demo recording. Complete correctness, security, dependency, test and performance review against the measured system. |
+| 8. Portfolio review | Completed | Updated the README with a real browser walkthrough, both dashboard screenshots, verified performance results, and original-project attribution. Archived the legacy Messenger files and removed generated artifacts. The benchmark comparison and all 32 rerun analysis, startup, capture, and browser tests passed locally. |
+| 9. Billiards physics engine | Pending | Simulate calibrated 2D ball motion and collisions to refine direct-pot recommendations. Validate trajectories and ranking against synthetic layouts and recorded shots, then check latency under the existing workload. See the [physics plan](physics.md). |
 
 ## Wearable scope
 

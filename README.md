@@ -1,6 +1,10 @@
 # CueVision
 
-CueVision is a billiards shot assistant designed for Ray-Ban Meta smart glasses. Capture a pool table, hear where to aim, and review the recommended shot on an annotated overhead view in the companion workspace. The same experience is designed around local image uploads and prerecorded captures, so a pair of glasses is optional.
+CueVision turns a pool-table photo into a shot recommendation you can see and hear. It was conceived for Ray-Ban Meta smart glasses. The browser demo runs without glasses using a simulated capture, an uploaded image, or prerecorded frames.
+
+![CueVision captures a sample photo, shows the annotated result, and opens the corresponding engineering job](docs/media/demo.gif)
+
+Silent walkthrough recorded against the running local stack. [Workspace screenshot](docs/media/workspace.png) · [Engineering screenshot](docs/media/engineering.png)
 
 ## The shot workflow
 
@@ -8,7 +12,7 @@ CueVision is a billiards shot assistant designed for Ray-Ban Meta smart glasses.
 2. CueVision reconstructs a top-down view, locates the balls, and checks direct paths to the pockets.
 3. The companion workspace pairs spoken advice with the original image and an overlay showing the target ball, aim point, and intended pocket.
 
-If the table is unclear or there's no viable direct pot, CueVision explains the result. The planner uses OpenCV and ghost-ball geometry and runs on a CPU.
+If the table is unclear or there's no viable direct pot, CueVision explains why. The CPU-based planner uses OpenCV and ghost-ball geometry.
 
 ## Run the sample locally
 
@@ -18,7 +22,7 @@ With Docker and Docker Compose, run this from the repository root.
 docker compose up --build --wait
 ```
 
-Open `http://127.0.0.1:8081` to capture the sample, upload a photo, or replay a set of frames. The workspace shows the original and annotated views, spoken advice, and session history. Open **Engineering** for recent jobs, queue depth, worker health, and request timing. See the [dashboard guide](docs/dashboard.md), [API walkthrough](docs/backend.md#submit-a-sample), or [Python CLI guide](pool_ai_full/README.md#cli).
+Open `http://127.0.0.1:8081`, click **Capture sample**, then **Play advice**. Use **Engineering** to inspect the jobs, queue depth, worker health, and request timings behind the result. See the [dashboard guide](docs/dashboard.md), [API walkthrough](docs/backend.md#submit-a-sample), or [Python CLI guide](pool_ai_full/README.md#cli).
 
 ## How it works
 
@@ -26,7 +30,8 @@ Open `http://127.0.0.1:8081` to capture the sample, upload a photo, or replay a 
 flowchart LR
     Capture[Photo capture or upload] --> API[TypeScript API]
     API --> Postgres[(PostgreSQL jobs and results)]
-    Postgres --> Redis[(Redis Streams)]
+    Postgres --> Relay[Dispatch relay]
+    Relay --> Redis[(Redis Streams)]
     Redis --> Worker[TypeScript worker]
     Worker --> Vision[FastAPI and OpenCV]
     Worker --> Postgres
@@ -36,7 +41,17 @@ flowchart LR
 
 PostgreSQL keeps job state durable, Redis Streams distributes jobs to workers, and a shared volume holds originals and overlays. Session-scoped idempotency makes upload retries safe. Worker leases recover interrupted jobs and prevent an expired worker from overwriting a newer result.
 
-The [backend guide](docs/backend.md) covers the API and integration tests. The [analysis guide](pool_ai_full/README.md) covers the Python service and regression suite.
+## Performance and checks
+
+On a warm local Compose stack, median time from capture to visible advice fell from **564 ms to 164 ms** with four concurrent Chrome clients. The optimized P95 was **295 ms**. The before and after runs used the same four-image fixture mix and preserved the recommendations and image dimensions. [Benchmark method and raw results](benchmarks/workspace.md)
+
+The test suite covers image validation, job recovery, browser playback calls, and stale responses. See the [verification guide](docs/grading.md) and [backend checks](docs/backend.md#development-and-tests).
+
+## Scope and credits
+
+CueVision estimates direct potting shots from a still image. Results depend on table visibility and ball detection quality. The Compose demo is intended for loopback use. Native wearable capture and audio routing remain unverified. [Planned billiards physics engine](docs/physics.md) · [Wearable notes](docs/capture.md#official-meta-wearable-path)
+
+Kylan Thurairajah and `tanishboiiii` created CueVision. `tanishboiiii` contributed the original OpenCV analysis, shot planner, and sample photo. CueVision 2.0 preserves that engine and adds the job pipeline, browser capture, and companion workspace. Kylan's [original Messenger integration](legacy/messenger/) is preserved in the archive.
 
 <details>
 <summary>Original README</summary>
