@@ -20,15 +20,14 @@ def path_clear(a, b, balls, ignore_indices, clearance):
             return False
     return True
 
-def pick_best_shot(warp_bgr, balls, cue_idx):
+def shot_candidates(balls, cue_idx, lateral_offsets=None):
     # Estimate typical ball radius for pocket inset and clearance
     r_mean = float(np.mean([r for _,_,r in balls])) if balls else 10.0
     pockets = table_pockets(ball_radius=r_mean)
     cue = np.array(balls[cue_idx][:2], dtype=np.float32)
-    best = None
 
     # small lateral jitter around ghost point to tolerate tiny occlusions
-    jitters = np.linspace(-0.8, 0.8, 5)  # in units of ball radii
+    jitters = np.linspace(-0.8, 0.8, 5) if lateral_offsets is None else lateral_offsets
 
     for i,(ox,oy,r) in enumerate(balls):
         if i == cue_idx:
@@ -58,10 +57,11 @@ def pick_best_shot(warp_bgr, balls, cue_idx):
 
                 pocket_dist = np.linalg.norm(P - O)
                 score = 1000 - (cut_deg*5.5) - pocket_dist*0.22
-                cand = dict(score=score, object_idx=i, pocket=P, ghost=G, cut_deg=cut_deg)
-                if (best is None) or (score > best["score"]):
-                    best = cand
-    return best
+                yield dict(score=score, object_idx=i, pocket=P, ghost=G, cut_deg=cut_deg)
+
+
+def pick_best_shot(warp_bgr, balls, cue_idx):
+    return max(shot_candidates(balls, cue_idx), key=lambda candidate: candidate["score"], default=None)
 
 def advice_from_best(best, balls, cue_idx):
     if not best:

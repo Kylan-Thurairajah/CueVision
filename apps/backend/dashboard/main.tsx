@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { CaptureError, createCaptureClient } from "../capture/client.mjs";
+import { CaptureError, createCaptureClient, type Planner, type Simulation } from "../capture/client.mjs";
 import "./styles.css";
 
 const client = createCaptureClient();
@@ -31,6 +31,7 @@ interface Frame {
 interface Batch {
   source: Source;
   felt: Felt;
+  planner: Planner;
   load: () => File[] | Promise<File[]>;
   frames: Frame[];
   index: number;
@@ -98,6 +99,17 @@ function Preview({ blob, alt, caption }: { blob: Blob; alt: string; caption: str
   </figure>;
 }
 
+function SimulationSummary({ simulation }: { simulation: Simulation }) {
+  const labels: Record<Simulation["status"], string> = {
+    simulated: "Simulated shot",
+    fallback: "Geometric fallback",
+    no_clear_pot: "No clear simulated pot",
+  };
+  return <p className="hint">
+    <strong>{labels[simulation.status]}</strong>{simulation.reason ? ` · ${simulation.reason}` : ""}
+  </p>;
+}
+
 async function loadSample() {
   try {
     const response = await fetch("/capture/sample.jpg", { signal: AbortSignal.timeout(10_000) });
@@ -110,6 +122,7 @@ async function loadSample() {
 
 function Workspace() {
   const [felt, setFelt] = useState<Felt>("auto");
+  const [simulate, setSimulate] = useState(false);
   const [autoSpeech, setAutoSpeech] = useState(false);
   const [result, setResult] = useState<Result>();
   const [selected, setSelected] = useState<string>();
@@ -202,7 +215,7 @@ function Workspace() {
         if (active.current !== batch) return;
         if (!files.length) throw new CaptureError("Select an image first.");
         if (files.length > 12) throw new CaptureError("Select at most 12 frames per replay.");
-        batch.frames = files.map(file => ({ capture: client.prepare(batch.source, file, batch.felt), name: file.name }));
+        batch.frames = files.map(file => ({ capture: client.prepare(batch.source, file, batch.felt, batch.planner), name: file.name }));
       }
       while (batch.index < batch.frames.length) {
         const frame = batch.frames[batch.index];
@@ -246,7 +259,7 @@ function Workspace() {
   }
 
   function begin(source: Source, load: Batch["load"]) {
-    const batch: Batch = { source, felt, load, frames: [], index: 0, running: false };
+    const batch: Batch = { source, felt, planner: simulate ? "physics" : "geometry", load, frames: [], index: 0, running: false };
     active.current = activeBatch.current = batch;
     stopSpeech();
     setAudioStatus("");
@@ -295,6 +308,10 @@ function Workspace() {
 
   const recommendation = result?.job?.result?.advice;
   const finalAdvice = recommendation ? formatAdvice(recommendation) : result?.job?.error;
+  const simulation = result?.job?.result?.simulation;
+  const overlayCaption = simulation?.status === "simulated"
+    ? "Predicted ball paths"
+    : result?.job?.result?.rectified ? "Annotated top-down view" : "Analysis image";
   return <>
     <div className="page-heading">
       <h1>Analysis workspace</h1>
@@ -336,6 +353,10 @@ function Workspace() {
               </select>
             </div>
             <label className="checkbox">
+              <input type="checkbox" checked={simulate} onChange={event => setSimulate(event.target.checked)} />
+              Simulate shot physics
+            </label>
+            <label className="checkbox">
               <input type="checkbox" disabled={!canSpeak} checked={autoSpeech} onChange={event => {
                 speechEnabled.current = event.target.checked;
                 setAutoSpeech(event.target.checked);
@@ -364,11 +385,14 @@ function Workspace() {
               <Preview blob={result.original} alt={`Original capture for ${result.name}`} caption="Original photo" />
               {result.overlay
                 ? <Preview blob={result.overlay} alt={`Analysis overlay for ${result.name}`}
-                  caption={result.job?.result?.rectified ? "Annotated top-down view" : "Analysis image"} />
+                  caption={overlayCaption} />
                 : <div className="image-placeholder">{result.job?.status === "failed" ? "Analysis image unavailable" : "Waiting for analysis image"}</div>}
             </div>
             {finalAdvice && <div className="advice-panel">
-              <div><h3>{result.job?.status === "failed" ? "Analysis failed" : "Shot advice"}</h3><p>{finalAdvice}</p></div>
+              <div>
+                <h3>{result.job?.status === "failed" ? "Analysis failed" : "Shot advice"}</h3><p>{finalAdvice}</p>
+                {simulation && <SimulationSummary simulation={simulation} />}
+              </div>
               {recommendation && canSpeak && <button type="button" onClick={() => {
                 if (active.current) play(active.current, formatAdvice(recommendation));
               }}>Play advice</button>}

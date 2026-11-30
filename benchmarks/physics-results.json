@@ -1,0 +1,2625 @@
+{
+  "recorded_at": "2026-11-30T22:26:44.057767+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "logical_cpus": 16,
+    "python": "3.13.1",
+    "opencv": "5.1.0",
+    "opencv_threads": 1,
+    "numpy": "2.5.5"
+  },
+  "method": {
+    "warmups_per_fixture_per_planner": 3,
+    "samples_per_fixture_per_planner": 12,
+    "concurrency": 1,
+    "order": "Each fixture appears in both modes. Planner order alternates by fixture and iteration.",
+    "boundary": "Decoded image through detection, planning and overlay drawing. Excludes JPEG decoding, HTTP, queue and PNG encoding.",
+    "limits": "One photograph and four synthetic stills. Compares model outcomes and timing. Includes no recorded trajectories or physical calibration data."
+  },
+  "fixtures": [
+    {
+      "name": "sample_pool_table1.jpg",
+      "width": 390,
+      "height": 378,
+      "bgr_sha256": "fb2511bfca345274b40cd9df53910eb95c89cef07819bde910e7e91ae1aada80",
+      "kind": "photo",
+      "encoded_sha256": "b4e4fb762336846b8deed159201ef092c9922939400cd96d79f206c1f482d0ab"
+    },
+    {
+      "name": "straight",
+      "width": 1060,
+      "height": 540,
+      "bgr_sha256": "a0447da0b6e2b3334c0c8c298b8df560a3d8adf6026bda9ea0ba71a760203ad9",
+      "kind": "synthetic"
+    },
+    {
+      "name": "cut_and_spare",
+      "width": 1060,
+      "height": 540,
+      "bgr_sha256": "4fc6326d38ebb6a7c55831b938893bf03d9856e5032ed63a3c26301da95f9eae",
+      "kind": "synthetic"
+    },
+    {
+      "name": "obstructed",
+      "width": 1060,
+      "height": 540,
+      "bgr_sha256": "2c85ee73d086d1c3b21b8a05c81fd7bbc33d57617f6242110378257f3ffdaacf",
+      "kind": "synthetic"
+    },
+    {
+      "name": "cushion_overlap",
+      "width": 1060,
+      "height": 540,
+      "bgr_sha256": "85c8859da9e81be62aaf6ef04f1c60b034d6499ce3cc6383271a57b8340761e8",
+      "kind": "synthetic"
+    }
+  ],
+  "summary": {
+    "geometry": {
+      "completed": 60,
+      "failures": 0,
+      "wall_ms": {
+        "median": 12.393,
+        "p95": 14.488
+      },
+      "cpu_ms": {
+        "median": 15.625,
+        "p95": 15.625
+      },
+      "outcomes": {
+        "recommendation": 60
+      },
+      "simulation_statuses": {},
+      "fallback_reasons": {},
+      "candidates": null,
+      "rollouts": null
+    },
+    "physics": {
+      "completed": 60,
+      "failures": 0,
+      "wall_ms": {
+        "median": 31.166,
+        "p95": 51.964
+      },
+      "cpu_ms": {
+        "median": 31.25,
+        "p95": 62.5
+      },
+      "outcomes": {
+        "no_clear_pot": 24,
+        "recommendation": 36
+      },
+      "simulation_statuses": {
+        "no_clear_pot": 24,
+        "simulated": 24,
+        "fallback": 12
+      },
+      "fallback_reasons": {
+        "A detected ball overlaps a cushion in the table profile.": 12
+      },
+      "candidates": {
+        "median": 3.0,
+        "p95": 3
+      },
+      "rollouts": {
+        "median": 9.0,
+        "p95": 15
+      }
+    }
+  },
+  "per_fixture": {
+    "sample_pool_table1.jpg": {
+      "geometry": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 9.992,
+          "p95": 10.813
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {},
+        "fallback_reasons": {},
+        "candidates": null,
+        "rollouts": null
+      },
+      "physics": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 9.76,
+          "p95": 11.733
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "no_clear_pot": 12
+        },
+        "simulation_statuses": {
+          "no_clear_pot": 12
+        },
+        "fallback_reasons": {},
+        "candidates": {
+          "median": 2.0,
+          "p95": 2
+        },
+        "rollouts": {
+          "median": 3.0,
+          "p95": 3
+        }
+      }
+    },
+    "straight": {
+      "geometry": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 11.971,
+          "p95": 13.318
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {},
+        "fallback_reasons": {},
+        "candidates": null,
+        "rollouts": null
+      },
+      "physics": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 31.166,
+          "p95": 34.644
+        },
+        "cpu_ms": {
+          "median": 31.25,
+          "p95": 46.875
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {
+          "simulated": 12
+        },
+        "fallback_reasons": {},
+        "candidates": {
+          "median": 3.0,
+          "p95": 3
+        },
+        "rollouts": {
+          "median": 11.0,
+          "p95": 11
+        }
+      }
+    },
+    "cut_and_spare": {
+      "geometry": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 13.532,
+          "p95": 14.622
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {},
+        "fallback_reasons": {},
+        "candidates": null,
+        "rollouts": null
+      },
+      "physics": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 50.517,
+          "p95": 59.724
+        },
+        "cpu_ms": {
+          "median": 46.875,
+          "p95": 62.5
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {
+          "simulated": 12
+        },
+        "fallback_reasons": {},
+        "candidates": {
+          "median": 3.0,
+          "p95": 3
+        },
+        "rollouts": {
+          "median": 15.0,
+          "p95": 15
+        }
+      }
+    },
+    "obstructed": {
+      "geometry": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 13.394,
+          "p95": 14.936
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {},
+        "fallback_reasons": {},
+        "candidates": null,
+        "rollouts": null
+      },
+      "physics": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 43.413,
+          "p95": 48.808
+        },
+        "cpu_ms": {
+          "median": 46.875,
+          "p95": 62.5
+        },
+        "outcomes": {
+          "no_clear_pot": 12
+        },
+        "simulation_statuses": {
+          "no_clear_pot": 12
+        },
+        "fallback_reasons": {},
+        "candidates": {
+          "median": 3.0,
+          "p95": 3
+        },
+        "rollouts": {
+          "median": 9.0,
+          "p95": 9
+        }
+      }
+    },
+    "cushion_overlap": {
+      "geometry": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 11.779,
+          "p95": 13.608
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {},
+        "fallback_reasons": {},
+        "candidates": null,
+        "rollouts": null
+      },
+      "physics": {
+        "completed": 12,
+        "failures": 0,
+        "wall_ms": {
+          "median": 11.906,
+          "p95": 12.548
+        },
+        "cpu_ms": {
+          "median": 15.625,
+          "p95": 15.625
+        },
+        "outcomes": {
+          "recommendation": 12
+        },
+        "simulation_statuses": {
+          "fallback": 12
+        },
+        "fallback_reasons": {
+          "A detected ball overlaps a cushion in the table profile.": 12
+        },
+        "candidates": {
+          "median": 0.0,
+          "p95": 0
+        },
+        "rollouts": {
+          "median": 0.0,
+          "p95": 0
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 1,
+      "wall_ms": 10.8128,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 1,
+      "wall_ms": 11.7327,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 1,
+      "wall_ms": 34.6435,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 1,
+      "wall_ms": 12.8188,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 1,
+      "wall_ms": 14.622,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 1,
+      "wall_ms": 53.0039,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 1,
+      "wall_ms": 43.2319,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 1,
+      "wall_ms": 13.509,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 1,
+      "wall_ms": 11.6733,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 1,
+      "wall_ms": 11.8575,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 2,
+      "wall_ms": 9.6947,
+      "cpu_ms": 0.0,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 2,
+      "wall_ms": 9.7685,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 2,
+      "wall_ms": 12.4923,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 2,
+      "wall_ms": 31.2956,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 2,
+      "wall_ms": 50.004,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 2,
+      "wall_ms": 13.5789,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 2,
+      "wall_ms": 13.3477,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 2,
+      "wall_ms": 43.5935,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 2,
+      "wall_ms": 12.4797,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 2,
+      "wall_ms": 11.8521,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 3,
+      "wall_ms": 10.0866,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 3,
+      "wall_ms": 9.951,
+      "cpu_ms": 0.0,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 3,
+      "wall_ms": 33.2339,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 3,
+      "wall_ms": 13.0426,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 3,
+      "wall_ms": 13.8822,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 3,
+      "wall_ms": 51.9643,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 3,
+      "wall_ms": 42.6214,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 3,
+      "wall_ms": 13.3413,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 3,
+      "wall_ms": 11.7513,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 3,
+      "wall_ms": 11.7529,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 4,
+      "wall_ms": 9.7352,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 4,
+      "wall_ms": 9.8003,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 4,
+      "wall_ms": 11.6155,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 4,
+      "wall_ms": 31.0359,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 4,
+      "wall_ms": 50.7306,
+      "cpu_ms": 62.5,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 4,
+      "wall_ms": 13.3581,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 4,
+      "wall_ms": 13.1619,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 4,
+      "wall_ms": 42.2676,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 4,
+      "wall_ms": 12.0298,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 4,
+      "wall_ms": 11.6557,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 5,
+      "wall_ms": 9.7217,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 5,
+      "wall_ms": 9.6234,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 5,
+      "wall_ms": 30.3886,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 5,
+      "wall_ms": 11.7915,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 5,
+      "wall_ms": 13.2452,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 5,
+      "wall_ms": 49.3645,
+      "cpu_ms": 62.5,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 5,
+      "wall_ms": 46.6403,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 5,
+      "wall_ms": 14.4668,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 5,
+      "wall_ms": 12.2364,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 5,
+      "wall_ms": 12.2484,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 6,
+      "wall_ms": 9.7851,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 6,
+      "wall_ms": 10.0023,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 6,
+      "wall_ms": 13.3178,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 6,
+      "wall_ms": 32.2996,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 6,
+      "wall_ms": 49.4052,
+      "cpu_ms": 62.5,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 6,
+      "wall_ms": 13.3897,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 6,
+      "wall_ms": 13.1233,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 6,
+      "wall_ms": 41.7221,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 6,
+      "wall_ms": 11.9042,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 6,
+      "wall_ms": 11.5473,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 7,
+      "wall_ms": 9.7949,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 7,
+      "wall_ms": 9.6793,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 7,
+      "wall_ms": 30.807,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 7,
+      "wall_ms": 12.2369,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 7,
+      "wall_ms": 13.2234,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 7,
+      "wall_ms": 49.7882,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 7,
+      "wall_ms": 44.2113,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 7,
+      "wall_ms": 14.4992,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 7,
+      "wall_ms": 12.2933,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 7,
+      "wall_ms": 11.718,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 8,
+      "wall_ms": 9.8718,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 8,
+      "wall_ms": 9.9813,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 8,
+      "wall_ms": 11.814,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 8,
+      "wall_ms": 31.9409,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 8,
+      "wall_ms": 59.7236,
+      "cpu_ms": 62.5,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 8,
+      "wall_ms": 14.4876,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 8,
+      "wall_ms": 14.9362,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 8,
+      "wall_ms": 46.6229,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 8,
+      "wall_ms": 12.1784,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 8,
+      "wall_ms": 12.6185,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 9,
+      "wall_ms": 10.0395,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 9,
+      "wall_ms": 9.673,
+      "cpu_ms": 0.0,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 9,
+      "wall_ms": 30.9005,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 9,
+      "wall_ms": 11.9297,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 9,
+      "wall_ms": 13.6166,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 9,
+      "wall_ms": 50.2239,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 9,
+      "wall_ms": 48.8081,
+      "cpu_ms": 62.5,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 9,
+      "wall_ms": 13.7515,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 9,
+      "wall_ms": 11.8063,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 9,
+      "wall_ms": 11.9083,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 10,
+      "wall_ms": 9.7224,
+      "cpu_ms": 15.625,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 10,
+      "wall_ms": 9.7865,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 10,
+      "wall_ms": 11.3714,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 10,
+      "wall_ms": 30.7345,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 10,
+      "wall_ms": 50.3024,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 10,
+      "wall_ms": 12.808,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 10,
+      "wall_ms": 13.4395,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 10,
+      "wall_ms": 42.9047,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 10,
+      "wall_ms": 11.5903,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 10,
+      "wall_ms": 11.1531,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 11,
+      "wall_ms": 10.1262,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 11,
+      "wall_ms": 10.0514,
+      "cpu_ms": 0.0,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 11,
+      "wall_ms": 32.0201,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 11,
+      "wall_ms": 11.8412,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 11,
+      "wall_ms": 13.892,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 11,
+      "wall_ms": 52.9691,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 11,
+      "wall_ms": 42.87,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 11,
+      "wall_ms": 13.0225,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 11,
+      "wall_ms": 11.4256,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 11,
+      "wall_ms": 11.5858,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "physics",
+      "iteration": 12,
+      "wall_ms": 9.8879,
+      "cpu_ms": 0.0,
+      "outcome": "no_clear_pot",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 2,
+        "rollouts": 3,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "sample_pool_table1.jpg",
+      "planner": "geometry",
+      "iteration": 12,
+      "wall_ms": 10.2847,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "geometry",
+      "iteration": 12,
+      "wall_ms": 12.0115,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "straight",
+      "planner": "physics",
+      "iteration": 12,
+      "wall_ms": 30.9459,
+      "cpu_ms": 31.25,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 11,
+        "cue_path_points": 8,
+        "object_path_points": 6
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "physics",
+      "iteration": 12,
+      "wall_ms": 51.199,
+      "cpu_ms": 46.875,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "simulated",
+        "reason": null,
+        "candidates": 3,
+        "rollouts": 15,
+        "cue_path_points": 28,
+        "object_path_points": 9
+      }
+    },
+    {
+      "fixture": "cut_and_spare",
+      "planner": "geometry",
+      "iteration": 12,
+      "wall_ms": 13.4845,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        512.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "geometry",
+      "iteration": 12,
+      "wall_ms": 13.2207,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": 2,
+      "pocket": [
+        25.0,
+        25.0
+      ],
+      "simulation": null
+    },
+    {
+      "fixture": "obstructed",
+      "planner": "physics",
+      "iteration": 12,
+      "wall_ms": 46.4617,
+      "cpu_ms": 46.875,
+      "outcome": "no_clear_pot",
+      "detected_balls": 3,
+      "rectified": true,
+      "object_idx": null,
+      "pocket": null,
+      "simulation": {
+        "status": "no_clear_pot",
+        "reason": "No tested direct shot reached its pocket without a scratch or extra contact.",
+        "candidates": 3,
+        "rollouts": 9,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "physics",
+      "iteration": 12,
+      "wall_ms": 12.5478,
+      "cpu_ms": 0.0,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": {
+        "status": "fallback",
+        "reason": "A detected ball overlaps a cushion in the table profile.",
+        "candidates": 0,
+        "rollouts": 0,
+        "cue_path_points": 0,
+        "object_path_points": 0
+      }
+    },
+    {
+      "fixture": "cushion_overlap",
+      "planner": "geometry",
+      "iteration": 12,
+      "wall_ms": 13.6076,
+      "cpu_ms": 15.625,
+      "outcome": "recommendation",
+      "detected_balls": 2,
+      "rectified": true,
+      "object_idx": 1,
+      "pocket": [
+        998.0,
+        25.0
+      ],
+      "simulation": null
+    }
+  ]
+}

@@ -15,7 +15,8 @@
     "test:startup": "node --test test/startup.test.mjs",
     "test:capture": "node --test test/capture.test.mjs",
     "test:workflow": "node --test test/workflow.test.mjs",
-    "test:dashboard": "node --test test/dashboard.test.mjs"
+    "test:dashboard": "node --test test/dashboard.test.mjs",
+    "test:physics": "node --test test/physics.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.0.0",

@@ -56,11 +56,12 @@ export function createCaptureClient({
     return sessions.get(source);
   }
 
-  function prepare(source, file, felt = "auto") {
+  function prepare(source, file, felt = "auto", planner = "geometry") {
     if (!sources.has(source) || !feltModes.has(felt)) throw new CaptureError("Invalid capture source or felt mode.");
+    if (planner !== "geometry" && planner !== "physics") throw new CaptureError("Invalid planner.");
     if (!(file instanceof Blob) || !file.size) throw new CaptureError("Select a nonempty JPEG or PNG image.");
     if (file.size > maxImageBytes) throw new CaptureError("Image exceeds 8 MiB.");
-    return Object.freeze({ source, file, felt, key: crypto.randomUUID() });
+    return Object.freeze({ source, file, felt, planner, key: crypto.randomUUID() });
   }
 
   async function submit(capture) {
@@ -71,7 +72,9 @@ export function createCaptureClient({
     const { id: sessionId, token } = await session(capture.source);
     const form = new FormData();
     form.set("file", capture.file, isPng ? "capture.png" : "capture.jpg");
-    const response = await request(`/jobs?felt=${capture.felt}`, {
+    const query = new URLSearchParams({ felt: capture.felt });
+    if (capture.planner === "physics") query.set("planner", capture.planner);
+    const response = await request(`/jobs?${query}`, {
       method: "POST", body: form,
       headers: { Authorization: `Bearer ${token}`, "Idempotency-Key": capture.key },
     });

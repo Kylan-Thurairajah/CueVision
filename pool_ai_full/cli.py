@@ -7,6 +7,7 @@ def main():
     p.add_argument("image", help="Input pool table image path")
     p.add_argument("--felt", choices=["auto","green","blue"], default="auto", help="Felt color mode")
     p.add_argument("--detector", choices=["hough"], default="hough", help="Ball detector backend")
+    p.add_argument("--planner", choices=["geometry", "physics"], default="geometry", help="Shot planner")
     p.add_argument("--overlay", help="Save annotated overlay PNG path", default=None)
     args = p.parse_args()
 
@@ -15,12 +16,16 @@ def main():
         print("Could not read input image.", file=sys.stderr)
         sys.exit(1)
 
-    res = analyze_pool_image(img, felt_mode=args.felt, detector=args.detector)
+    res = analyze_pool_image(img, felt_mode=args.felt, detector=args.detector, planner=args.planner)
     advice = res["advice"]
     try:
         print(advice)
     except UnicodeEncodeError:
         print(advice.replace("≈", "about").replace("°", " degrees"))
+    if res["simulation"]:
+        status = res["simulation"]["status"].replace("_", " ")
+        reason = res["simulation"]["reason"]
+        print(f"Physics: {status}" + (f" ({reason})" if reason else ""))
     if args.overlay:
         try:
             saved = cv.imwrite(args.overlay, res["overlay"])

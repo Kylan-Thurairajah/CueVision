@@ -29,6 +29,16 @@ const analysisResult = z.object({
     ghost: point,
     cut_deg: z.number(),
   }).nullable(),
+  simulation: z.object({
+    status: z.enum(["simulated", "fallback", "no_clear_pot"]),
+    reason: z.string().max(512).nullable(),
+    speed: z.number().positive().nullable(),
+    aim_point: point.nullable(),
+    cue_path: z.array(point).max(256),
+    object_path: z.array(point).max(256),
+    candidates: z.number().int().nonnegative(),
+    rollouts: z.number().int().nonnegative(),
+  }).nullish(),
   overlay_width: z.number().int().positive(),
   overlay_height: z.number().int().positive(),
   overlay_png_base64: z.string().min(1),
@@ -95,6 +105,7 @@ async function processJob({ store, dataDir, analysisUrl }: WorkerOptions, id: st
     form.set("file", new Blob([new Uint8Array(original)]), "capture");
     const url = new URL(analysisUrl);
     url.searchParams.set("felt", job.felt);
+    url.searchParams.set("planner", job.planner);
     const response = await fetch(url, {
       method: "POST", body: form, signal: AbortSignal.timeout(ANALYSIS_TIMEOUT_MS), redirect: "error",
     });
@@ -107,6 +118,9 @@ async function processJob({ store, dataDir, analysisUrl }: WorkerOptions, id: st
       );
     }
     const { overlay_png_base64: encoded, ...result } = await readAnalysisResponse(response);
+    if (job.planner === "physics" && !result.simulation) {
+      throw new AnalysisFailure("The analysis service did not return a physics result.", true);
+    }
     const png = Buffer.from(encoded, "base64");
     if (!png.subarray(0, pngMagic.length).equals(pngMagic)) {
       throw new AnalysisFailure("The analysis overlay is invalid.", true);

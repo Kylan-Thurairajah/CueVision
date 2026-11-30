@@ -49,7 +49,7 @@ The test suite covers image validation, job recovery, browser playback calls, an
 
 ## Scope and credits
 
-CueVision estimates direct potting shots from a still image. Results depend on table visibility and ball detection quality. The Compose demo is intended for loopback use. Native wearable capture and audio routing remain unverified. [Planned billiards physics engine](docs/physics.md) · [Wearable notes](docs/capture.md#official-meta-wearable-path)
+CueVision estimates direct potting shots from a still image. Enable **Simulate shot physics** to preview predicted ball paths with the bounded 2D model. Results depend on table visibility and ball detection quality. The Compose demo is intended for loopback use. Native wearable capture and audio routing remain unverified. [Physics model and limits](docs/physics.md) · [Wearable notes](docs/capture.md#official-meta-wearable-path)
 
 Kylan Thurairajah and `tanishboiiii` created CueVision. `tanishboiiii` contributed the original OpenCV analysis, shot planner, and sample photo. CueVision 2.0 preserves that engine and adds the job pipeline, browser capture, and companion workspace. Kylan's [original Messenger integration](legacy/messenger/) is preserved in the archive.
 

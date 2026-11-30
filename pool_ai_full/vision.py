@@ -98,7 +98,7 @@ def table_pockets(ball_radius=None):
         [inset, h-1-inset], [w//2, h-1-inset], [w-1-inset, h-1-inset]
     ], dtype=np.float32)
 
-def draw_overlay(warp_bgr, balls, cue_idx, best):
+def draw_overlay(warp_bgr, balls, cue_idx, best, simulation=None):
     vis = warp_bgr.copy()
     for idx,(x,y,r) in enumerate(balls):
         color = (0,255,0) if idx==cue_idx else (0,165,255)
@@ -112,8 +112,14 @@ def draw_overlay(warp_bgr, balls, cue_idx, best):
         G = (int(best["ghost"][0]), int(best["ghost"][1]))
         O = (int(balls[i][0]), int(balls[i][1]))
         P = (int(best["pocket"][0]), int(best["pocket"][1]))
-        cv.line(vis, C, G, (0,255,255), 2)
-        cv.line(vis, O, P, (255,0,255), 2)
+        if simulation and simulation["status"] == "simulated":
+            for path, color in ((simulation["cue_path"], (0,255,255)), (simulation["object_path"], (255,0,255))):
+                if len(path) >= 2:
+                    points = np.rint(path).astype(np.int32)
+                    cv.polylines(vis, [points], False, color, 2, cv.LINE_AA)
+        else:
+            cv.line(vis, C, G, (0,255,255), 2)
+            cv.line(vis, O, P, (255,0,255), 2)
         cv.circle(vis, G, 6, (0,255,255), -1)
         cv.circle(vis, P, 8, (255,0,255), 2)
     return vis

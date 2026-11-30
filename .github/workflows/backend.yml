@@ -40,6 +40,9 @@ jobs:
       - run: npm --prefix apps/backend run test:dashboard
         env:
           CUEVISION_WORKFLOW_URL: http://127.0.0.1:8081
+      - run: npm --prefix apps/backend run test:physics
+        env:
+          CUEVISION_WORKFLOW_URL: http://127.0.0.1:8081
       - if: failure()
         run: docker compose logs
       - if: always()

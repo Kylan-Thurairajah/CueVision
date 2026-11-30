@@ -22,13 +22,13 @@ Poll the last URL until it returns `completed` or `failed`. When available, down
 | Endpoint | Behavior |
 | --- | --- |
 | `POST /sessions` | Create a session for `upload`, `simulated`, or `replay`. Keep the returned token for subsequent requests. |
-| `POST /jobs?felt=auto` | Submit one JPEG or PNG in multipart field `file`, using Bearer authentication and an `Idempotency-Key`. Returns 202 with the job ID. Reusing a key with the same bytes and felt mode returns the same ID with 200. Reusing it for different input returns 409. |
+| `POST /jobs?felt=auto&planner=geometry` | Submit one JPEG or PNG in multipart field `file`, using Bearer authentication and an `Idempotency-Key`. Use `planner=physics` to opt in to simulation. Returns 202 with the job ID. Reusing a key with the same bytes, felt, and planner returns the same ID with 200. Reusing it for different input returns 409. |
 | `GET /jobs` | List up to 50 recent jobs for the authenticated session. |
 | `GET /jobs/:id` | Get status, timestamps, attempts, result metadata, and artifact URLs. |
 | `GET /jobs/:id/original` and `/overlay` | Stream an artifact owned by the authenticated session. |
 | `GET /health` and `/ready` | Check process liveness and PostgreSQL availability. Submissions can be accepted while Redis or the analyzer is unavailable. |
 
-The API bounds multipart bytes and checks image signatures before enqueueing. Python checks encoded content and decoded dimensions. Corrupt or oversized decoded images can therefore be accepted as jobs and subsequently fail. An analyzer response with no recommended shot is a completed job with its own outcome.
+The API bounds multipart bytes and checks image signatures before enqueueing. Python checks encoded content and decoded dimensions. Corrupt or oversized decoded images can therefore be accepted as jobs and subsequently fail. An analyzer response with no recommended shot is a completed job with its own outcome. Physics jobs also persist the simulation status and bounded path metadata. [Physics model and limits](physics.md)
 
 ## Delivery and recovery
 

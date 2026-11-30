@@ -12,7 +12,7 @@ import cv2 as cv
 from fastapi import FastAPI, File, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 from starlette.formparsers import MultiPartException
 import uvicorn
@@ -33,6 +33,17 @@ class Shot(BaseModel):
     cut_deg: float
 
 
+class SimulationResult(BaseModel):
+    status: Literal["simulated", "fallback", "no_clear_pot"]
+    reason: str | None
+    speed: float | None
+    aim_point: tuple[float, float] | None
+    cue_path: list[tuple[float, float]] = Field(max_length=256)
+    object_path: list[tuple[float, float]] = Field(max_length=256)
+    candidates: int = Field(ge=0)
+    rollouts: int = Field(ge=0)
+
+
 class AnalysisResponse(BaseModel):
     advice: str
     outcome: Literal["recommendation", "no_usable_table", "no_cue_ball", "no_clear_pot"]
@@ -40,6 +51,7 @@ class AnalysisResponse(BaseModel):
     num_balls: int
     cue_idx: int | None
     best: Shot | None
+    simulation: SimulationResult | None = None
     overlay_width: int
     overlay_height: int
     overlay_png_base64: str
@@ -129,10 +141,10 @@ async def ready():
     return {"status": "ok"}
 
 
-def analyze_upload(file, felt, detector):
+def analyze_upload(file, felt, detector, planner):
     started = perf_counter()
     image = decode_image(file.read(MAX_IMAGE_BYTES + 1))
-    result = analyze_pool_image(image, felt_mode=felt, detector=detector)
+    result = analyze_pool_image(image, felt_mode=felt, detector=detector, planner=planner)
     overlay = result["overlay"]
     ok, png = cv.imencode(".png", overlay)
     if not ok:
@@ -151,6 +163,7 @@ def analyze_upload(file, felt, detector):
             ghost=tuple(map(float, best["ghost"])),
             cut_deg=float(best["cut_deg"]),
         ) if best is not None else None,
+        simulation=result["simulation"],
         overlay_width=overlay.shape[1],
         overlay_height=overlay.shape[0],
         overlay_png_base64=base64.b64encode(png).decode("ascii"),
@@ -158,6 +171,7 @@ def analyze_upload(file, felt, detector):
     logger.info("%s", json.dumps({
         "event": "analysis_completed",
         "outcome": response.outcome,
+        "planner": planner,
         "num_balls": response.num_balls,
         "duration_ms": round((perf_counter() - started) * 1000, 1),
     }))
@@ -172,10 +186,11 @@ async def analyze_endpoint(
     file: Annotated[UploadFile, File()],
     felt: Literal["auto", "blue", "green"] = "auto",
     detector: Literal["hough"] = "hough",
+    planner: Literal["geometry", "physics"] = "geometry",
 ):
     try:
         return await anyio.to_thread.run_sync(
-            analyze_upload, file.file, felt, detector, limiter=request.app.state.analysis_limiter
+            analyze_upload, file.file, felt, detector, planner, limiter=request.app.state.analysis_limiter
         )
     except InvalidImage as exc:
         logger.info("%s", json.dumps({"event": "analysis_rejected", "code": exc.code}))

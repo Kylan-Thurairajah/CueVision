@@ -3,12 +3,14 @@ import type { Pool } from "pg";
 import { submissionChannel } from "./job-notifications.js";
 
 export type Felt = "auto" | "green" | "blue";
+export type Planner = "geometry" | "physics";
 
 export interface Job {
   id: string;
   session_id: string;
   original: string;
   felt: Felt;
+  planner: Planner;
   status: "queued" | "processing" | "completed" | "failed";
   attempts: number;
   created_at: Date;
@@ -29,10 +31,11 @@ interface Submission {
   digest: string;
   original: string;
   felt: Felt;
+  planner: Planner;
 }
 
 const jobColumns = `
-  id, session_id, original, felt, status, attempts, created_at, updated_at,
+  id, session_id, original, felt, planner, status, attempts, created_at, updated_at,
   started_at, attempt_started_at, completed_at, available_at, result, overlay, error
 `;
 const maxAttempts = 3;
@@ -91,21 +94,21 @@ export class Store {
   }
 
   async submit(input: Submission): Promise<{ id: string; created: boolean; conflict: boolean }> {
-    const { id, sessionId, key, digest, original, felt } = input;
+    const { id, sessionId, key, digest, original, felt, planner } = input;
     const inserted = await this.pool.query(`
       WITH created AS (
-        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt, planner)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
         ON CONFLICT (session_id, idempotency_key) DO NOTHING
         RETURNING id
       )
-      SELECT pg_notify($7, '') FROM created
-    `, [id, sessionId, key, digest, original, felt, submissionChannel]);
+      SELECT pg_notify($8, '') FROM created
+    `, [id, sessionId, key, digest, original, felt, planner, submissionChannel]);
     if (inserted.rowCount === 1) {
       return { id, created: true, conflict: false };
     }
-    const { rows } = await this.pool.query<{ id: string; digest: string; felt: Felt }>(`
-      SELECT id, digest, felt FROM jobs
+    const { rows } = await this.pool.query<{ id: string; digest: string; felt: Felt; planner: Planner }>(`
+      SELECT id, digest, felt, planner FROM jobs
       WHERE session_id = $1 AND idempotency_key = $2
     `, [sessionId, key]);
     const existing = rows[0];
@@ -115,7 +118,7 @@ export class Store {
     return {
       id: existing.id,
       created: false,
-      conflict: existing.digest !== digest || existing.felt !== felt,
+      conflict: existing.digest !== digest || existing.felt !== felt || existing.planner !== planner,
     };
   }
 

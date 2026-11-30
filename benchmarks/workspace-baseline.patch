@@ -6,23 +6,23 @@
 -import { submissionChannel } from "./job-notifications.js";
 
  export type Felt = "auto" | "green" | "blue";
-
-@@ -93,14 +92,10 @@
+ export type Planner = "geometry" | "physics";
+@@ -96,14 +95,10 @@
    async submit(input: Submission): Promise<{ id: string; created: boolean; conflict: boolean }> {
-     const { id, sessionId, key, digest, original, felt } = input;
+     const { id, sessionId, key, digest, original, felt, planner } = input;
      const inserted = await this.pool.query(`
 -      WITH created AS (
--        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
--        VALUES ($1, $2, $3, $4, $5, $6)
+-        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt, planner)
+-        VALUES ($1, $2, $3, $4, $5, $6, $7)
 -        ON CONFLICT (session_id, idempotency_key) DO NOTHING
 -        RETURNING id
 -      )
--      SELECT pg_notify($7, '') FROM created
--    `, [id, sessionId, key, digest, original, felt, submissionChannel]);
-+      INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
-+      VALUES ($1, $2, $3, $4, $5, $6)
+-      SELECT pg_notify($8, '') FROM created
+-    `, [id, sessionId, key, digest, original, felt, planner, submissionChannel]);
++      INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt, planner)
++      VALUES ($1, $2, $3, $4, $5, $6, $7)
 +      ON CONFLICT (session_id, idempotency_key) DO NOTHING
-+    `, [id, sessionId, key, digest, original, felt]);
++    `, [id, sessionId, key, digest, original, felt, planner]);
      if (inserted.rowCount === 1) {
        return { id, created: true, conflict: false };
      }

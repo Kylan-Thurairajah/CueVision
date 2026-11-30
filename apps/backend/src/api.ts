@@ -162,7 +162,7 @@ export function buildApi({ store, dataDir, logLevel = "info" }: {
     return reply.code(201).send({ id, token, source });
   });
 
-  app.post<{ Body: Buffer; Querystring: { felt?: unknown } }>("/jobs", {
+  app.post<{ Body: Buffer; Querystring: { felt?: unknown; planner?: unknown } }>("/jobs", {
     bodyLimit: MAX_MULTIPART_BYTES,
     onRequest: async (request) => {
       uploadSessions.set(request, await authenticated(request));
@@ -177,6 +177,10 @@ export function buildApi({ store, dataDir, logLevel = "info" }: {
     const felt = request.query.felt ?? "auto";
     if (felt !== "auto" && felt !== "green" && felt !== "blue") {
       throw new ApiError(400, "invalid_felt", "Felt must be auto, green, or blue.");
+    }
+    const planner = request.query.planner ?? "geometry";
+    if (planner !== "geometry" && planner !== "physics") {
+      throw new ApiError(400, "invalid_planner", "Planner must be geometry or physics.");
     }
     const bytes = await uploadedImage(request);
     const original = `${randomUUID()}.${imageExtension(bytes)}`;
@@ -194,7 +198,7 @@ export function buildApi({ store, dataDir, logLevel = "info" }: {
     // A failed database connection may leave an ambiguous commit. Keep the
     // uploaded file unless the store positively confirms that it did not use it.
     const job = await store.submit({
-      id: randomUUID(), sessionId: session.id, key, digest: sha256(bytes), original, felt,
+      id: randomUUID(), sessionId: session.id, key, digest: sha256(bytes), original, felt, planner,
     });
     if (!job.created) {
       await rm(destination, { force: true }).catch(() => {
