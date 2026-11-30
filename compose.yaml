@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
       POSTGRES_USER: cuevision
       POSTGRES_DB: cuevision
@@ -8,17 +8,19 @@ services:
       POSTGRES_HOST_AUTH_METHOD: trust
     volumes:
       - postgres:/var/lib/postgresql/data
+    networks: [pipeline]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cuevision -d cuevision"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "cuevision", "-d", "cuevision"]
       interval: 2s
       timeout: 3s
       retries: 20
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis:/data
+    networks: [pipeline]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 2s
@@ -29,6 +31,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.analysis
+    networks: [pipeline]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready', timeout=2)"]
       interval: 2s
@@ -39,18 +42,18 @@ services:
     build:
       context: .
       dockerfile: apps/backend/Dockerfile
-    image: cuevision-backend:local
-    environment: &backend-env
-      DATABASE_URL: postgresql://cuevision@postgres:5432/cuevision
-      REDIS_URL: redis://redis:6379
-      ANALYSIS_URL: http://analysis:8080/analyze
-      DATA_DIR: /data
+    image: &backend-image ${COMPOSE_PROJECT_NAME:-cuevision}-backend:local
+    environment:
+      DATABASE_URL: &database-url postgresql://cuevision@postgres:5432/cuevision
+      DATA_DIR: &data-dir /data
       HOST: 0.0.0.0
       PORT: "8081"
+      LOG_LEVEL: ${CUEVISION_LOG_LEVEL:-info}
     volumes:
       - images:/data
     ports:
       - "127.0.0.1:${CUEVISION_PORT:-8081}:8081"
+    networks: [ingress, pipeline]
     depends_on:
       postgres:
         condition: service_healthy
@@ -61,12 +64,18 @@ services:
       retries: 20
 
   worker:
-    image: cuevision-backend:local
+    image: *backend-image
     pull_policy: never
     command: ["node", "dist/main.js", "worker"]
-    environment: *backend-env
+    environment:
+      DATABASE_URL: *database-url
+      DATA_DIR: *data-dir
+      REDIS_URL: redis://redis:6379
+      ANALYSIS_URL: http://analysis:8080/analyze
+      WORKER_READY_FILE: /tmp/cuevision-worker-ready
     volumes:
       - images:/data
+    networks: [pipeline]
     depends_on:
       backend:
         condition: service_healthy
@@ -75,6 +84,25 @@ services:
       analysis:
         condition: service_healthy
     init: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >
+          const fs = require('node:fs');
+          const path = process.env.WORKER_READY_FILE;
+          const ready = fs.readFileSync(path, 'utf8') === 'ready'
+            && Date.now() - fs.statSync(path).mtimeMs < 15000;
+          process.exit(ready ? 0 : 1);
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+networks:
+  ingress:
+  pipeline:
+    internal: true
 
 volumes:
   postgres:

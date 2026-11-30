@@ -186,7 +186,16 @@ async def analyze_endpoint(
 
 
 def run():
-    uvicorn.run(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8080")))
+    host = os.getenv("HOST", "127.0.0.1")
+    if not host or any(character.isspace() for character in host):
+        raise SystemExit("HOST must be a nonempty hostname or IP address.")
+    try:
+        port = int(os.getenv("PORT", "8080"))
+    except ValueError:
+        raise SystemExit("PORT must be an integer between 1 and 65535.") from None
+    if not 1 <= port <= 65535:
+        raise SystemExit("PORT must be an integer between 1 and 65535.")
+    uvicorn.run(app, host=host, port=port)
 
 
 if __name__ == "__main__":

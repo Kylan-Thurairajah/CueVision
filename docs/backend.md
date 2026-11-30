@@ -1,6 +1,8 @@
 # CueVision job backend
 
-Run `docker compose up --build --wait` from the repository root with a running Linux Docker engine. The TypeScript API is available at `http://127.0.0.1:8081`. Set `CUEVISION_PORT` in your shell to change the host port. PostgreSQL, Redis, and the Python service are internal to the Compose network. Local Compose uses trusted PostgreSQL access inside that network.
+Run `docker compose up --build --wait` from the repository root with a running Linux Docker engine. The TypeScript API is available at `http://127.0.0.1:8081`. For optional overrides, copy `.env.example` to `.env` or set `CUEVISION_PORT` and `CUEVISION_LOG_LEVEL` in your shell. The API binds to loopback on the host. PostgreSQL, Redis, the worker, and the Python service communicate on an internal network. Local Compose uses trusted PostgreSQL access inside that network.
+
+Compose pins all upstream container images by digest. PostgreSQL's probe waits for TCP before either Node role runs the advisory-locked migrations. The API becomes ready once it can reach PostgreSQL. The worker becomes healthy once it has established its Redis consumer group and successfully published a fresh database heartbeat. A local readiness file tracks that worker instance inside its own container.
 
 ## Submit a sample
 
@@ -38,8 +40,8 @@ Originals and overlays live on a shared volume. The API and worker write files b
 
 ## Development and tests
 
-The backend is one Node.js 22 package with API and worker entry points. Install with `npm ci` and build with `npm run build` from `apps/backend`. Both roles require `DATABASE_URL` and `DATA_DIR`. The worker also requires `REDIS_URL` and the full Python endpoint as `ANALYSIS_URL`. The API defaults to `127.0.0.1:8081` and accepts `HOST` and `PORT` overrides.
+The backend is one Node.js 22 package with API and worker entry points. Install with `npm ci` and build with `npm run build` from `apps/backend`. Both roles require `DATABASE_URL` and `DATA_DIR`. The worker also requires `REDIS_URL` and the full Python endpoint as `ANALYSIS_URL`. The standalone API defaults to `127.0.0.1:8081` and accepts `HOST`, `PORT`, and `LOG_LEVEL` through its process environment.
 
-From the repository root, run `npm --prefix apps/backend run test:integration` against the running stack. Set `CUEVISION_TEST_URL` for a different API address. Set `CUEVISION_TEST_RECOVERY=1` only against a disposable Compose project to include tests that interrupt its services. Use the same Compose project name and port settings for startup and test execution. GitHub Actions builds and starts real PostgreSQL and Redis services for these checks.
+From the repository root, run `npm --prefix apps/backend run test:startup` to verify container health, the worker heartbeat, applied migrations, and the served workspace. Then run `npm --prefix apps/backend run test:integration` against the running stack. Set `CUEVISION_TEST_URL` for a different API address. Set `CUEVISION_TEST_RECOVERY=1` only against a disposable Compose project to include tests that interrupt its services. Use the same Compose project name and port settings for startup and test execution. Compose tags the built backend image with the project name so parallel projects can use separate builds. GitHub Actions builds and starts real PostgreSQL and Redis services for these checks.
 
 Request logs include response duration, and worker logs include per-attempt processing duration. They omit session credentials, upload bytes, and result content.

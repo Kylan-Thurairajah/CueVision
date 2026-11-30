@@ -43,6 +43,7 @@ interface WorkerOptions {
   dataDir: string;
   redisUrl: string;
   analysisUrl: string;
+  readyFile?: string;
 }
 
 class AnalysisFailure extends Error {
@@ -150,6 +151,7 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
     consumer,
     () => !signal.aborted && groupReady && reader.isReady && relay.isReady,
     () => log("worker_heartbeat_failed", { consumer }),
+    options.readyFile,
   );
   const stop = () => {
     if (relay.isOpen) relay.destroy();

@@ -1,4 +1,5 @@
 import type { FastifyInstance } from "fastify";
+import { writeFile } from "node:fs/promises";
 import type { Pool } from "pg";
 import type { Job } from "./store.js";
 
@@ -111,16 +112,22 @@ export function registerEngineering(app: FastifyInstance, pool: Pool) {
 
 export function startWorkerHeartbeat(
   pool: Pool, id: string, isReady: () => boolean, onError: () => void,
+  readyFile?: string,
 ) {
   const write = async (ready: boolean) => {
+    let published = false;
     try {
       await pool.query(`
         INSERT INTO worker_heartbeats (id, last_seen_at, ready)
         VALUES ($1, now(), $2)
         ON CONFLICT (id) DO UPDATE SET last_seen_at = EXCLUDED.last_seen_at, ready = EXCLUDED.ready
       `, [id, ready]);
+      published = ready;
     } catch {
       onError();
+    }
+    if (readyFile) {
+      await writeFile(readyFile, published ? "ready" : "unavailable", { mode: 0o600 }).catch(onError);
     }
   };
 

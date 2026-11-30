@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS build
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 WORKDIR /app
 COPY apps/backend/package.json apps/backend/package-lock.json ./
 RUN npm ci
@@ -8,7 +8,7 @@ COPY apps/backend/capture/ ./capture/
 COPY apps/backend/dashboard/ ./dashboard/
 RUN npm run build && npm prune --omit=dev
 
-FROM node:22-bookworm-slim
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/package.json ./

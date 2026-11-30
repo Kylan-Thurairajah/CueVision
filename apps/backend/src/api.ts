@@ -72,10 +72,14 @@ async function uploadedImage(request: FastifyRequest<{ Body: Buffer }>) {
   return Buffer.from(await file.arrayBuffer());
 }
 
-export function buildApi({ store, dataDir }: { store: Store; dataDir: string }) {
+export function buildApi({ store, dataDir, logLevel = "info" }: {
+  store: Store;
+  dataDir: string;
+  logLevel?: string;
+}) {
   const uploadSessions = new WeakMap<FastifyRequest, { id: string }>();
   const app = Fastify({
-    logger: { level: process.env.LOG_LEVEL ?? "info" },
+    logger: { level: logLevel },
     logController: new LogController({ disableRequestLogging: true }),
     requestIdHeader: false,
     requestTimeout: 30_000,

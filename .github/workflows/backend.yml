@@ -21,15 +21,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+        working-directory: apps/backend
+      - run: docker compose config --quiet
       - run: docker compose up --build --wait --wait-timeout 120
+      - run: node --test apps/backend/test/startup.test.mjs
       - run: node --test apps/backend/test/integration.test.mjs
         env:
           CUEVISION_TEST_RECOVERY: "1"
       - run: npm --prefix apps/backend run test:capture
         env:
           CUEVISION_CAPTURE_TEST_URL: http://127.0.0.1:8081
-      - run: npm ci
-        working-directory: apps/backend
       - run: npx playwright-core install --with-deps chromium
         working-directory: apps/backend
       - run: npm --prefix apps/backend run test:workflow

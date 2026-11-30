@@ -12,6 +12,7 @@
     "start": "node dist/main.js api",
     "worker": "node dist/main.js worker",
     "test:integration": "node --test test/integration.test.mjs",
+    "test:startup": "node --test test/startup.test.mjs",
     "test:capture": "node --test test/capture.test.mjs",
     "test:workflow": "node --test test/workflow.test.mjs",
     "test:dashboard": "node --test test/dashboard.test.mjs"
