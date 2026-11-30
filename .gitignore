@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 node_modules/
 /apps/backend/dist/
+/apps/backend/dashboard-dist/
 /.cuevision-data/
 .env
 .env.*

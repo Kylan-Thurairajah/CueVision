@@ -15,3 +15,5 @@
 !apps/backend/migrations/*.sql
 !apps/backend/capture/
 !apps/backend/capture/*
+!apps/backend/dashboard/
+!apps/backend/dashboard/*

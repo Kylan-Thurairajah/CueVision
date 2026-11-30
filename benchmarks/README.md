@@ -1,5 +1,7 @@
 # Simulated capture latency
 
+For the React workspace comparison, use the [multi-fixture benchmark](workspace.md). This page records the earlier single-photo capture baseline.
+
 Use the same Compose configuration, browser and workload for later comparisons. This first baseline is a sequential, warm-stack smoke workload using the included table photo, one new simulated session per capture, and speech disabled. It does not measure physical wearable latency, audio onset, throughput under concurrency, or generalization to other photos.
 
 ## Run

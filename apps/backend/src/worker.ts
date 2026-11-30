@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { createClient } from "redis";
 import { z } from "zod";
+import { startWorkerHeartbeat } from "./engineering.js";
+import { relayIntervalMs, relayWakeup, watchJobSubmissions } from "./job-notifications.js";
 import type { Store } from "./store.js";
 
 const STREAM = "cuevision:analysis";
@@ -140,6 +142,15 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
   relay.on("error", () => log("redis_connection_error", { role: "relay" }));
   reader.on("error", () => log("redis_connection_error", { role: "reader" }));
   const consumer = randomUUID();
+  const notificationLifetime = new AbortController();
+  let notifications: Promise<void> | undefined;
+  let groupReady = false;
+  const endHeartbeat = startWorkerHeartbeat(
+    options.store.pool,
+    consumer,
+    () => !signal.aborted && groupReady && reader.isReady && relay.isReady,
+    () => log("worker_heartbeat_failed", { consumer }),
+  );
   const stop = () => {
     if (relay.isOpen) relay.destroy();
     if (reader.isOpen) reader.destroy();
@@ -148,12 +159,22 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
   try {
     if (signal.aborted) return;
     await Promise.all([relay.connect(), reader.connect()]);
+    const notificationSignal = AbortSignal.any([signal, notificationLifetime.signal]);
+    const wake = relayWakeup(notificationSignal);
+    notifications = watchJobSubmissions(
+      options.store.pool, notificationSignal, wake.notify,
+      () => log("job_notification_listener_unavailable"),
+    );
 
     const relayLoop = async () => {
+      let nextRecovery = 0;
       while (!signal.aborted) {
         try {
-          const recovered = await options.store.recover();
-          if (recovered) log("jobs_recovered", { count: recovered });
+          if (performance.now() >= nextRecovery) {
+            nextRecovery = performance.now() + relayIntervalMs;
+            const recovered = await options.store.recover();
+            if (recovered) log("jobs_recovered", { count: recovered });
+          }
           for (const id of await options.store.pending()) {
             if (signal.aborted) break;
             await relay.xAdd(STREAM, "*", { jobId: id });
@@ -162,7 +183,7 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
         } catch {
           if (!signal.aborted) log("job_relay_failed");
         }
-        if (!signal.aborted) await wait(500);
+        await wake.wait(Math.max(0, nextRecovery - performance.now()));
       }
     };
 
@@ -181,7 +202,6 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
       }
     };
     const consumeLoop = async () => {
-      let groupReady = false;
       let reclaimCursor = "0-0";
       let nextSweep = 0;
       while (!signal.aborted) {
@@ -223,7 +243,10 @@ export async function runWorker(options: WorkerOptions, signal: AbortSignal) {
     if (!signal.aborted) throw error;
   } finally {
     signal.removeEventListener("abort", stop);
+    notificationLifetime.abort();
     stop();
+    await notifications;
+    await endHeartbeat();
     log("worker_stopped", { consumer });
   }
 }

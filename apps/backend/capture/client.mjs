@@ -87,6 +87,7 @@ export function createCaptureClient({
     prepare,
     submit,
     job: async (capture, id) => json(await authorized(capture, `/jobs/${encodeURIComponent(id)}`)),
+    jobs: async source => sessions.has(source) ? json(await authorized({ source }, "/jobs")) : { jobs: [] },
     artifact: async (capture, path) => {
       if (!/^\/jobs\/[0-9a-f-]+\/(original|overlay)$/.test(path)) {
         throw new CaptureError("Invalid artifact URL.");

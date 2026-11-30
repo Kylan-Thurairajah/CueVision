@@ -1,0 +1,136 @@
+--- a/apps/backend/src/store.ts
++++ b/apps/backend/src/store.ts
+@@ -1,6 +1,5 @@
+ import { readdir, readFile } from "node:fs/promises";
+ import type { Pool } from "pg";
+-import { submissionChannel } from "./job-notifications.js";
+
+ export type Felt = "auto" | "green" | "blue";
+
+@@ -93,14 +92,10 @@
+   async submit(input: Submission): Promise<{ id: string; created: boolean; conflict: boolean }> {
+     const { id, sessionId, key, digest, original, felt } = input;
+     const inserted = await this.pool.query(`
+-      WITH created AS (
+-        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
+-        VALUES ($1, $2, $3, $4, $5, $6)
+-        ON CONFLICT (session_id, idempotency_key) DO NOTHING
+-        RETURNING id
+-      )
+-      SELECT pg_notify($7, '') FROM created
+-    `, [id, sessionId, key, digest, original, felt, submissionChannel]);
++      INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
++      VALUES ($1, $2, $3, $4, $5, $6)
++      ON CONFLICT (session_id, idempotency_key) DO NOTHING
++    `, [id, sessionId, key, digest, original, felt]);
+     if (inserted.rowCount === 1) {
+       return { id, created: true, conflict: false };
+     }
+--- a/apps/backend/src/worker.ts
++++ b/apps/backend/src/worker.ts
+@@ -5,7 +5,6 @@
+ import { createClient } from "redis";
+ import { z } from "zod";
+ import { startWorkerHeartbeat } from "./engineering.js";
+-import { relayIntervalMs, relayWakeup, watchJobSubmissions } from "./job-notifications.js";
+ import type { Store } from "./store.js";
+
+ const STREAM = "cuevision:analysis";
+@@ -142,8 +141,6 @@
+   relay.on("error", () => log("redis_connection_error", { role: "relay" }));
+   reader.on("error", () => log("redis_connection_error", { role: "reader" }));
+   const consumer = randomUUID();
+-  const notificationLifetime = new AbortController();
+-  let notifications: Promise<void> | undefined;
+   let groupReady = false;
+   const endHeartbeat = startWorkerHeartbeat(
+     options.store.pool,
+@@ -159,22 +156,12 @@
+   try {
+     if (signal.aborted) return;
+     await Promise.all([relay.connect(), reader.connect()]);
+-    const notificationSignal = AbortSignal.any([signal, notificationLifetime.signal]);
+-    const wake = relayWakeup(notificationSignal);
+-    notifications = watchJobSubmissions(
+-      options.store.pool, notificationSignal, wake.notify,
+-      () => log("job_notification_listener_unavailable"),
+-    );
+
+     const relayLoop = async () => {
+-      let nextRecovery = 0;
+       while (!signal.aborted) {
+         try {
+-          if (performance.now() >= nextRecovery) {
+-            nextRecovery = performance.now() + relayIntervalMs;
+-            const recovered = await options.store.recover();
+-            if (recovered) log("jobs_recovered", { count: recovered });
+-          }
++          const recovered = await options.store.recover();
++          if (recovered) log("jobs_recovered", { count: recovered });
+           for (const id of await options.store.pending()) {
+             if (signal.aborted) break;
+             await relay.xAdd(STREAM, "*", { jobId: id });
+@@ -183,7 +170,7 @@
+         } catch {
+           if (!signal.aborted) log("job_relay_failed");
+         }
+-        await wake.wait(Math.max(0, nextRecovery - performance.now()));
++        if (!signal.aborted) await wait(500);
+       }
+     };
+
+@@ -243,9 +230,7 @@
+     if (!signal.aborted) throw error;
+   } finally {
+     signal.removeEventListener("abort", stop);
+-    notificationLifetime.abort();
+     stop();
+-    await notifications;
+     await endHeartbeat();
+     log("worker_stopped", { consumer });
+   }
+--- a/apps/backend/dashboard/main.tsx
++++ b/apps/backend/dashboard/main.tsx
+@@ -65,7 +65,6 @@
+ }
+
+ const delay = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+-const pollDelay = (started: number) => delay(performance.now() - started < 750 ? 100 : 500);
+ const time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+ const formatTime = (value: string) => time.format(new Date(value));
+ const duration = (value: number | null) => value === null ? "—" : `${Math.round(value)} ms`;
+@@ -214,8 +213,7 @@
+         setSelected(id);
+         originalNames.current.set(id, frame.name);
+         void refreshHistory();
+-        const pollStarted = performance.now();
+-        const deadline = pollStarted + 120_000;
++        const deadline = performance.now() + 120_000;
+         while (!frame.job || !["completed", "failed"].includes(frame.job.status)) {
+           if (performance.now() >= deadline) throw new CaptureError("Analysis is still pending. Retry to check its status.", true);
+           frame.job = await client.job(frame.capture, id);
+@@ -223,7 +221,7 @@
+           sayStatus(`${stages[frame.job.status]} · Capture ${batch.index + 1} of ${batch.frames.length}`);
+           publish(frame);
+           if (frame.job.status === "completed" || frame.job.status === "failed") break;
+-          await pollDelay(pollStarted);
++          await delay(500);
+           if (active.current !== batch) return;
+         }
+         if (frame.job.overlayUrl && !frame.overlay) frame.overlay = await client.artifact(frame.capture, frame.job.overlayUrl);
+@@ -272,13 +270,12 @@
+       if (active.current !== owner) return;
+       const name = originalNames.current.get(id) ?? "saved photo";
+       let job = initial;
+-      const pollStarted = performance.now();
+-      const deadline = pollStarted + 120_000;
++      const deadline = performance.now() + 120_000;
+       while (job.status === "queued" || job.status === "processing") {
+         setResult({ name, source, job, original });
+         sayStatus(`Saved analysis · ${stages[job.status]}`);
+         if (performance.now() >= deadline) return;
+-        await pollDelay(pollStarted);
++        await delay(500);
+         if (active.current !== owner) return;
+         job = await client.job({ source }, id);
+         if (active.current !== owner) return;

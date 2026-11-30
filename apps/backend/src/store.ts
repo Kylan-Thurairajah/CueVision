@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import type { Pool } from "pg";
+import { submissionChannel } from "./job-notifications.js";
 
 export type Felt = "auto" | "green" | "blue";
 
@@ -92,10 +93,14 @@ export class Store {
   async submit(input: Submission): Promise<{ id: string; created: boolean; conflict: boolean }> {
     const { id, sessionId, key, digest, original, felt } = input;
     const inserted = await this.pool.query(`
-      INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
-      VALUES ($1, $2, $3, $4, $5, $6)
-      ON CONFLICT (session_id, idempotency_key) DO NOTHING
-    `, [id, sessionId, key, digest, original, felt]);
+      WITH created AS (
+        INSERT INTO jobs (id, session_id, idempotency_key, digest, original, felt)
+        VALUES ($1, $2, $3, $4, $5, $6)
+        ON CONFLICT (session_id, idempotency_key) DO NOTHING
+        RETURNING id
+      )
+      SELECT pg_notify($7, '') FROM created
+    `, [id, sessionId, key, digest, original, felt, submissionChannel]);
     if (inserted.rowCount === 1) {
       return { id, created: true, conflict: false };
     }

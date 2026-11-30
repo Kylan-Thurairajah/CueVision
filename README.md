@@ -18,7 +18,7 @@ With Docker and Docker Compose, run this from the repository root.
 docker compose up --build --wait
 ```
 
-Open `http://127.0.0.1:8081/capture` to capture the sample, upload a photo, or replay a set of frames. Use the [API walkthrough](docs/backend.md#submit-a-sample) for a direct submission or the [Python CLI guide](pool_ai_full/README.md#cli) for standalone analysis. The [grading guide](docs/grading.md) includes checks for the analyzer, backend, and capture workflow.
+Open `http://127.0.0.1:8081` to capture the sample, upload a photo, or replay a set of frames. The workspace shows the original and annotated views, spoken advice, and session history. Open **Engineering** for recent jobs, queue depth, worker health, and request timing. See the [dashboard guide](docs/dashboard.md), [API walkthrough](docs/backend.md#submit-a-sample), or [Python CLI guide](pool_ai_full/README.md#cli).
 
 ## How it works
 

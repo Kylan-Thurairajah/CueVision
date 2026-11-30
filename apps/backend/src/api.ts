@@ -6,6 +6,7 @@ import Fastify, { LogController, type FastifyRequest } from "fastify";
 
 import { type Job, type Store } from "./store.js";
 import { registerCapture } from "./capture.js";
+import { registerEngineering } from "./engineering.js";
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const MAX_MULTIPART_BYTES = MAX_IMAGE_BYTES + 64 * 1024;
@@ -221,6 +222,7 @@ export function buildApi({ store, dataDir }: { store: Store; dataDir: string }) 
     });
   }
 
+  registerEngineering(app, store.pool);
   registerCapture(app);
   return app;
 }

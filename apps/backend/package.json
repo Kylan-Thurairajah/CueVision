@@ -7,12 +7,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && npm run build:dashboard",
+    "build:dashboard": "tsc -p dashboard/tsconfig.json && esbuild dashboard/main.tsx --bundle --format=esm --jsx=automatic --minify --outfile=dashboard-dist/app.js",
     "start": "node dist/main.js api",
     "worker": "node dist/main.js worker",
     "test:integration": "node --test test/integration.test.mjs",
     "test:capture": "node --test test/capture.test.mjs",
-    "test:workflow": "node --test test/workflow.test.mjs"
+    "test:workflow": "node --test test/workflow.test.mjs",
+    "test:dashboard": "node --test test/dashboard.test.mjs"
   },
   "dependencies": {
     "fastify": "^5.0.0",
@@ -23,7 +25,12 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/pg": "^8.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "playwright-core": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "typescript": "~5.9.0"
   }
 }

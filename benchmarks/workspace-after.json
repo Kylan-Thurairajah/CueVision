@@ -1,0 +1,2291 @@
+{
+  "recordedAt": "2026-11-26T17:29:33.065Z",
+  "workspace": "http://127.0.0.1:18082/",
+  "label": "workspace-after",
+  "deployedBundleSha256": "ad7353577f387d931a611cdbb9835ba611de92dd8c90e4f1dd4bea0b099a48dc",
+  "gitHead": "58642bfcbda069b097c64ff8439749dabba69fe5",
+  "environment": {
+    "os": "win32 10.0.26300 x64",
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+    "logicalProcessors": 16,
+    "memoryBytes": 17098928128,
+    "node": "v22.14.0",
+    "chrome": "158.0.8127.37",
+    "playwright": "1.65.1",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "clients": "independent headless Chrome instances"
+  },
+  "fixtures": [
+    {
+      "name": "sample_pool_table1.jpg",
+      "type": "image/jpeg",
+      "source": "simulated",
+      "bytes": 159230,
+      "sha256": "b4e4fb762336846b8deed159201ef092c9922939400cd96d79f206c1f482d0ab"
+    },
+    {
+      "name": "sample-small.jpg",
+      "type": "image/jpeg",
+      "scale": 0.75,
+      "quality": 0.85,
+      "width": 293,
+      "height": 284,
+      "source": "upload",
+      "bytes": 11240,
+      "sha256": "3042c065a38fdc66efba7c04352061bfcdf10d09369f706da947ee1d3b330252"
+    },
+    {
+      "name": "sample-large.jpg",
+      "type": "image/jpeg",
+      "scale": 1.5,
+      "quality": 0.92,
+      "width": 585,
+      "height": 567,
+      "source": "upload",
+      "bytes": 35644,
+      "sha256": "c41eb28e739ebf42823fe683803239027187536ed51891a7c0a2cb9b6e5fe749"
+    },
+    {
+      "name": "synthetic-table.png",
+      "type": "image/png",
+      "width": 1064,
+      "height": 552,
+      "balls": [
+        [
+          800,
+          370,
+          "#ffffff"
+        ],
+        [
+          640,
+          230,
+          "#ffd312"
+        ],
+        [
+          420,
+          360,
+          "#e84f4f"
+        ]
+      ],
+      "source": "upload",
+      "bytes": 16202,
+      "sha256": "2d32afe68878d72fc95148223a65b7ab197f7eed0ed72dc58c95e3a1aa3105c0"
+    }
+  ],
+  "results": [
+    {
+      "name": "sequential",
+      "concurrency": 1,
+      "warmups": 6,
+      "captures": 36,
+      "failures": 0,
+      "completed": 36,
+      "throughputPerSecond": 4.37,
+      "statusGets": {
+        "samples": 36,
+        "median": 2,
+        "p95": 2
+      },
+      "summaryMs": {
+        "clickToAdviceMs": {
+          "samples": 36,
+          "median": 163.05,
+          "p95": 180.5
+        },
+        "clickToPreviewsMs": {
+          "samples": 36,
+          "median": 180.1,
+          "p95": 197.3
+        },
+        "clickToSpeechDispatchMs": {
+          "samples": 36,
+          "median": 153.05,
+          "p95": 174.5
+        },
+        "sampleFetchMs": {
+          "samples": 9,
+          "median": 2.8,
+          "p95": 3.1
+        },
+        "sessionMs": {
+          "samples": 36,
+          "median": 4.3,
+          "p95": 7.6
+        },
+        "submitMs": {
+          "samples": 36,
+          "median": 5.65,
+          "p95": 9.1
+        },
+        "pollHttpMs": {
+          "samples": 36,
+          "median": 6.15,
+          "p95": 7.7
+        },
+        "completedResponseToPreviewsMs": {
+          "samples": 36,
+          "median": 35.1,
+          "p95": 43.3
+        },
+        "overlayMs": {
+          "samples": 36,
+          "median": 3.35,
+          "p95": 4.3
+        },
+        "queueMs": {
+          "samples": 36,
+          "median": 3,
+          "p95": 4
+        },
+        "workerMs": {
+          "samples": 36,
+          "median": 29,
+          "p95": 40
+        }
+      },
+      "batchWallMs": [
+        226.27,
+        231.66,
+        243.88,
+        212.59,
+        230.49,
+        244.24,
+        221.94,
+        233.29,
+        222.03,
+        227.36,
+        227.14,
+        223.75,
+        234.14,
+        248.03,
+        261.95,
+        195.38,
+        230.04,
+        218.26,
+        226.24,
+        250.55,
+        232.92,
+        222.54,
+        223.17,
+        232.28,
+        214.46,
+        232.88,
+        222.46,
+        214.55,
+        225.25,
+        220.6,
+        227.14,
+        234.66,
+        226.06,
+        244.05,
+        246.96,
+        214.84
+      ],
+      "samples": [
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.90000000037253,
+            "clickToPreviewsMs": 180.40000000037253,
+            "clickToSpeechDispatchMs": 149.70000000018626,
+            "sampleFetchMs": 2.7999999998137355,
+            "sessionMs": 3.7000000001862645,
+            "submitMs": 6.2000000001862645,
+            "pollHttpMs": 6.200000001117587,
+            "completedResponseToPreviewsMs": 35.5,
+            "overlayMs": 3.400000000372529,
+            "queueMs": 3,
+            "workerMs": 31
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.70000000018626,
+            "clickToPreviewsMs": 196.59999999962747,
+            "clickToSpeechDispatchMs": 160.59999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7999999998137355,
+            "submitMs": 5.7000000001862645,
+            "pollHttpMs": 6.5,
+            "completedResponseToPreviewsMs": 41.799999999813735,
+            "overlayMs": 3.599999999627471,
+            "queueMs": 3,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163,
+            "clickToPreviewsMs": 195.70000000018626,
+            "clickToSpeechDispatchMs": 161.70000000018626,
+            "sampleFetchMs": null,
+            "sessionMs": 4.800000000745058,
+            "submitMs": 9.100000000558794,
+            "pollHttpMs": 7.5,
+            "completedResponseToPreviewsMs": 39,
+            "overlayMs": 3.400000000372529,
+            "queueMs": 4,
+            "workerMs": 49
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 155.5,
+            "clickToPreviewsMs": 171.79999999981374,
+            "clickToSpeechDispatchMs": 144.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4.6000000005587935,
+            "submitMs": 5.7000000001862645,
+            "pollHttpMs": 6.499999999068677,
+            "completedResponseToPreviewsMs": 31.90000000037253,
+            "overlayMs": 2.900000000372529,
+            "queueMs": 3,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 143.29999999981374,
+            "clickToPreviewsMs": 176.70000000018626,
+            "clickToSpeechDispatchMs": 144.20000000018626,
+            "sampleFetchMs": 2.599999999627471,
+            "sessionMs": 4.2000000001862645,
+            "submitMs": 5.7000000001862645,
+            "pollHttpMs": 5.8999999994412065,
+            "completedResponseToPreviewsMs": 37.30000000074506,
+            "overlayMs": 3.199999999254942,
+            "queueMs": 3,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163,
+            "clickToPreviewsMs": 179.40000000037253,
+            "clickToSpeechDispatchMs": 154.6000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 4.099999999627471,
+            "submitMs": 5.6000000005587935,
+            "pollHttpMs": 6.8999999994412065,
+            "completedResponseToPreviewsMs": 29.700000000186265,
+            "overlayMs": 3.5,
+            "queueMs": 3,
+            "workerMs": 36
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.70000000018626,
+            "clickToPreviewsMs": 196.29999999981374,
+            "clickToSpeechDispatchMs": 162.29999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 6.5,
+            "submitMs": 6.2000000001862645,
+            "pollHttpMs": 7.099999999627471,
+            "completedResponseToPreviewsMs": 38.700000000186265,
+            "overlayMs": 3.2000000001862645,
+            "queueMs": 4,
+            "workerMs": 38
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 147.20000000018626,
+            "clickToPreviewsMs": 180.1000000005588,
+            "clickToSpeechDispatchMs": 145,
+            "sampleFetchMs": null,
+            "sessionMs": 4.699999999254942,
+            "submitMs": 5.1000000005587935,
+            "pollHttpMs": 6.3999999994412065,
+            "completedResponseToPreviewsMs": 40.60000000055879,
+            "overlayMs": 3.2999999998137355,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.29999999981374,
+            "clickToPreviewsMs": 179.79999999981374,
+            "clickToSpeechDispatchMs": 151.79999999981374,
+            "sampleFetchMs": 3.099999999627471,
+            "sessionMs": 4.400000000372529,
+            "submitMs": 6,
+            "pollHttpMs": 6.1000000005587935,
+            "completedResponseToPreviewsMs": 33.89999999944121,
+            "overlayMs": 4.099999999627471,
+            "queueMs": 3,
+            "workerMs": 35
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.5,
+            "clickToPreviewsMs": 180.40000000037253,
+            "clickToSpeechDispatchMs": 154.70000000018626,
+            "sampleFetchMs": null,
+            "sessionMs": 4.5,
+            "submitMs": 5.099999999627471,
+            "pollHttpMs": 5.2999999998137355,
+            "completedResponseToPreviewsMs": 30.90000000037253,
+            "overlayMs": 3.6000000005587935,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 144.09999999962747,
+            "clickToPreviewsMs": 177.5,
+            "clickToSpeechDispatchMs": 145.69999999925494,
+            "sampleFetchMs": null,
+            "sessionMs": 4,
+            "submitMs": 5.900000000372529,
+            "pollHttpMs": 6.6000000005587935,
+            "completedResponseToPreviewsMs": 37.10000000055879,
+            "overlayMs": 3.7000000001862645,
+            "queueMs": 4,
+            "workerMs": 32
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.80000000074506,
+            "clickToPreviewsMs": 179.90000000037253,
+            "clickToSpeechDispatchMs": 156.20000000018626,
+            "sampleFetchMs": null,
+            "sessionMs": 4.2999999998137355,
+            "submitMs": 5.1000000005587935,
+            "pollHttpMs": 6.7000000001862645,
+            "completedResponseToPreviewsMs": 29.799999999813735,
+            "overlayMs": 4.2000000001862645,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.8999999994412,
+            "clickToPreviewsMs": 196,
+            "clickToSpeechDispatchMs": 162.5,
+            "sampleFetchMs": 2.800000000745058,
+            "sessionMs": 4.8999999994412065,
+            "submitMs": 6.5,
+            "pollHttpMs": 6.400000000372529,
+            "completedResponseToPreviewsMs": 38.299999999813735,
+            "overlayMs": 3.1000000005587935,
+            "queueMs": 4,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.5,
+            "clickToPreviewsMs": 196.5,
+            "clickToSpeechDispatchMs": 159.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7000000001862645,
+            "submitMs": 6.2999999998137355,
+            "pollHttpMs": 7.199999999254942,
+            "completedResponseToPreviewsMs": 43.200000000186265,
+            "overlayMs": 4.099999999627471,
+            "queueMs": 4,
+            "workerMs": 33
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 180.29999999981374,
+            "clickToPreviewsMs": 213.29999999981374,
+            "clickToSpeechDispatchMs": 175.19999999925494,
+            "sampleFetchMs": null,
+            "sessionMs": 5.199999999254942,
+            "submitMs": 5.8999999994412065,
+            "pollHttpMs": 6.300000000745058,
+            "completedResponseToPreviewsMs": 43.299999999813735,
+            "overlayMs": 3.7000000001862645,
+            "queueMs": 3,
+            "workerMs": 33
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 140.20000000018626,
+            "clickToPreviewsMs": 156.79999999981374,
+            "clickToSpeechDispatchMs": 135.40000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 4.5,
+            "submitMs": 4.5,
+            "pollHttpMs": 5.5,
+            "completedResponseToPreviewsMs": 25.59999999962747,
+            "overlayMs": 2.7999999998137355,
+            "queueMs": 3,
+            "workerMs": 27
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 134.70000000018626,
+            "clickToPreviewsMs": 167.59999999962747,
+            "clickToSpeechDispatchMs": 130,
+            "sampleFetchMs": 3,
+            "sessionMs": 3.5,
+            "submitMs": 5.400000000372529,
+            "pollHttpMs": 6.2000000001862645,
+            "completedResponseToPreviewsMs": 43.700000000186265,
+            "overlayMs": 4.2000000001862645,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 146.29999999981374,
+            "clickToPreviewsMs": 179.79999999981374,
+            "clickToSpeechDispatchMs": 146.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4.2999999998137355,
+            "submitMs": 4.599999999627471,
+            "pollHttpMs": 5.300000000745058,
+            "completedResponseToPreviewsMs": 38.09999999962747,
+            "overlayMs": 3.2000000001862645,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.90000000037253,
+            "clickToPreviewsMs": 180.59999999962747,
+            "clickToSpeechDispatchMs": 153.59999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 4.099999999627471,
+            "submitMs": 5.7999999998137355,
+            "pollHttpMs": 6.2999999998137355,
+            "completedResponseToPreviewsMs": 32.5,
+            "overlayMs": 3.7000000001862645,
+            "queueMs": 4,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 181.09999999962747,
+            "clickToPreviewsMs": 197.29999999981374,
+            "clickToSpeechDispatchMs": 171.59999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 4.099999999627471,
+            "submitMs": 5.1000000005587935,
+            "pollHttpMs": 5.3999999994412065,
+            "completedResponseToPreviewsMs": 30.09999999962747,
+            "overlayMs": 2.5,
+            "queueMs": 3,
+            "workerMs": 27
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.5,
+            "clickToPreviewsMs": 180.20000000018626,
+            "clickToSpeechDispatchMs": 144.70000000018626,
+            "sampleFetchMs": 3,
+            "sessionMs": 4.3999999994412065,
+            "submitMs": 5.3999999994412065,
+            "pollHttpMs": 5.7999999998137355,
+            "completedResponseToPreviewsMs": 39.89999999944121,
+            "overlayMs": 3,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.09999999962747,
+            "clickToPreviewsMs": 196.5,
+            "clickToSpeechDispatchMs": 165.29999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 12.600000000558794,
+            "submitMs": 6.900000000372529,
+            "pollHttpMs": 6.1000000005587935,
+            "completedResponseToPreviewsMs": 37.200000000186265,
+            "overlayMs": 4.2000000001862645,
+            "queueMs": 4,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.40000000037253,
+            "clickToPreviewsMs": 181,
+            "clickToSpeechDispatchMs": 154.79999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 4.199999999254942,
+            "submitMs": 5.7999999998137355,
+            "pollHttpMs": 6,
+            "completedResponseToPreviewsMs": 31,
+            "overlayMs": 3.1000000005587935,
+            "queueMs": 4,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 148.09999999962747,
+            "clickToPreviewsMs": 180.09999999962747,
+            "clickToSpeechDispatchMs": 144.09999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 4.1000000005587935,
+            "submitMs": 4.7000000001862645,
+            "pollHttpMs": 5.300000000745058,
+            "completedResponseToPreviewsMs": 40,
+            "overlayMs": 2.5,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.1000000005588,
+            "clickToPreviewsMs": 180.1000000005588,
+            "clickToSpeechDispatchMs": 153.6000000005588,
+            "sampleFetchMs": 2.599999999627471,
+            "sessionMs": 4.1000000005587935,
+            "submitMs": 6.2000000001862645,
+            "pollHttpMs": 5.7000000001862645,
+            "completedResponseToPreviewsMs": 31.299999999813735,
+            "overlayMs": 3.2999999998137355,
+            "queueMs": 3,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 180.5,
+            "clickToPreviewsMs": 196.8999999994412,
+            "clickToSpeechDispatchMs": 174.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4,
+            "submitMs": 4.8999999994412065,
+            "pollHttpMs": 5.2999999998137355,
+            "completedResponseToPreviewsMs": 27.200000000186265,
+            "overlayMs": 3.400000000372529,
+            "queueMs": 3,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 159.90000000037253,
+            "clickToPreviewsMs": 176.20000000018626,
+            "clickToSpeechDispatchMs": 147.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4.099999999627471,
+            "submitMs": 4.699999999254942,
+            "pollHttpMs": 5.6000000005587935,
+            "completedResponseToPreviewsMs": 34.700000000186265,
+            "overlayMs": 4.2999999998137355,
+            "queueMs": 3,
+            "workerMs": 32
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 150.79999999981374,
+            "clickToPreviewsMs": 167.29999999981374,
+            "clickToSpeechDispatchMs": 145.90000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 4.2999999998137355,
+            "submitMs": 4.900000000372529,
+            "pollHttpMs": 5.499999999068677,
+            "completedResponseToPreviewsMs": 25.700000000186265,
+            "overlayMs": 2.699999999254942,
+            "queueMs": 2,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.29999999981374,
+            "clickToPreviewsMs": 178.5,
+            "clickToSpeechDispatchMs": 153,
+            "sampleFetchMs": 2.5,
+            "sessionMs": 3.7999999998137355,
+            "submitMs": 6.599999999627471,
+            "pollHttpMs": 6.300000000745058,
+            "completedResponseToPreviewsMs": 32.59999999962747,
+            "overlayMs": 5.7000000001862645,
+            "queueMs": 3,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 146.59999999962747,
+            "clickToPreviewsMs": 179.79999999981374,
+            "clickToSpeechDispatchMs": 148.09999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 3.900000000372529,
+            "submitMs": 4.6000000005587935,
+            "pollHttpMs": 5.2000000001862645,
+            "completedResponseToPreviewsMs": 36.5,
+            "overlayMs": 3.2000000001862645,
+            "queueMs": 2,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164,
+            "clickToPreviewsMs": 180.30000000074506,
+            "clickToSpeechDispatchMs": 153.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 4,
+            "submitMs": 4.400000000372529,
+            "pollHttpMs": 5.2000000001862645,
+            "completedResponseToPreviewsMs": 32.5,
+            "overlayMs": 3.6000000005587935,
+            "queueMs": 3,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 146.90000000037253,
+            "clickToPreviewsMs": 180,
+            "clickToSpeechDispatchMs": 145.20000000018626,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7000000001862645,
+            "submitMs": 5.7000000001862645,
+            "pollHttpMs": 6.5,
+            "completedResponseToPreviewsMs": 39.299999999813735,
+            "overlayMs": 2.800000000745058,
+            "queueMs": 4,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.70000000018626,
+            "clickToPreviewsMs": 181.20000000018626,
+            "clickToSpeechDispatchMs": 156,
+            "sampleFetchMs": 2.5,
+            "sessionMs": 3.7999999998137355,
+            "submitMs": 5.400000000372529,
+            "pollHttpMs": 7.7000000001862645,
+            "completedResponseToPreviewsMs": 30.800000000745058,
+            "overlayMs": 3.900000000372529,
+            "queueMs": 3,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 150.70000000018626,
+            "clickToPreviewsMs": 167,
+            "clickToSpeechDispatchMs": 143.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 4.5,
+            "submitMs": 4.8999999994412065,
+            "pollHttpMs": 5.400000000372529,
+            "completedResponseToPreviewsMs": 28.59999999962747,
+            "overlayMs": 3.099999999627471,
+            "queueMs": 2,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.29999999981374,
+            "clickToPreviewsMs": 196.3999999994412,
+            "clickToSpeechDispatchMs": 163,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7999999998137355,
+            "submitMs": 13.600000000558794,
+            "pollHttpMs": 8.199999999254942,
+            "completedResponseToPreviewsMs": 38.39999999944121,
+            "overlayMs": 3.1000000005587935,
+            "queueMs": 12,
+            "workerMs": 40
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 154.79999999981374,
+            "clickToPreviewsMs": 170.59999999962747,
+            "clickToSpeechDispatchMs": 143,
+            "sampleFetchMs": null,
+            "sessionMs": 7.599999999627471,
+            "submitMs": 5,
+            "pollHttpMs": 5.400000000372529,
+            "completedResponseToPreviewsMs": 32.299999999813735,
+            "overlayMs": 3.1000000005587935,
+            "queueMs": 3,
+            "workerMs": 27
+          }
+        }
+      ]
+    },
+    {
+      "name": "concurrent",
+      "concurrency": 4,
+      "warmups": 12,
+      "captures": 36,
+      "failures": 0,
+      "completed": 36,
+      "throughputPerSecond": 14.71,
+      "statusGets": {
+        "samples": 36,
+        "median": 2,
+        "p95": 3
+      },
+      "summaryMs": {
+        "clickToAdviceMs": {
+          "samples": 36,
+          "median": 164.05,
+          "p95": 294.8
+        },
+        "clickToPreviewsMs": {
+          "samples": 36,
+          "median": 194.8,
+          "p95": 312.5
+        },
+        "clickToSpeechDispatchMs": {
+          "samples": 36,
+          "median": 164.1,
+          "p95": 281.8
+        },
+        "sampleFetchMs": {
+          "samples": 9,
+          "median": 3.2,
+          "p95": 5.8
+        },
+        "sessionMs": {
+          "samples": 36,
+          "median": 5.55,
+          "p95": 9.4
+        },
+        "submitMs": {
+          "samples": 36,
+          "median": 8.55,
+          "p95": 13.5
+        },
+        "pollHttpMs": {
+          "samples": 36,
+          "median": 9.4,
+          "p95": 13.3
+        },
+        "completedResponseToPreviewsMs": {
+          "samples": 36,
+          "median": 34.6,
+          "p95": 43.7
+        },
+        "overlayMs": {
+          "samples": 36,
+          "median": 5,
+          "p95": 8
+        },
+        "queueMs": {
+          "samples": 36,
+          "median": 52.5,
+          "p95": 110
+        },
+        "workerMs": {
+          "samples": 36,
+          "median": 31,
+          "p95": 46
+        }
+      },
+      "batchWallMs": [
+        270.59,
+        256.48,
+        261.67,
+        238.18,
+        337.77,
+        247.33,
+        248.89,
+        226.71,
+        360.12
+      ],
+      "samples": [
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.6000000005588,
+            "clickToPreviewsMs": 177.6000000005588,
+            "clickToSpeechDispatchMs": 154.90000000037253,
+            "sampleFetchMs": 5.5,
+            "sessionMs": 12.599999999627471,
+            "submitMs": 9.600000000558794,
+            "pollHttpMs": 6.3999999994412065,
+            "completedResponseToPreviewsMs": 29.200000000186265,
+            "overlayMs": 4.2999999998137355,
+            "queueMs": 74,
+            "workerMs": 36
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 177.79999999981374,
+            "clickToPreviewsMs": 194,
+            "clickToSpeechDispatchMs": 168.29999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 7.7999999998137355,
+            "submitMs": 13,
+            "pollHttpMs": 8.600000000558794,
+            "completedResponseToPreviewsMs": 31.399999999441206,
+            "overlayMs": 4.1000000005587935,
+            "queueMs": 64,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.09999999962747,
+            "clickToPreviewsMs": 196,
+            "clickToSpeechDispatchMs": 157.09999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 5.599999999627471,
+            "submitMs": 5.900000000372529,
+            "pollHttpMs": 10.200000000186265,
+            "completedResponseToPreviewsMs": 50,
+            "overlayMs": 6.2999999998137355,
+            "queueMs": 3,
+            "workerMs": 48
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.09999999962747,
+            "clickToPreviewsMs": 179.59999999962747,
+            "clickToSpeechDispatchMs": 154.3999999994412,
+            "sampleFetchMs": null,
+            "sessionMs": 5,
+            "submitMs": 7.3999999994412065,
+            "pollHttpMs": 10.199999999254942,
+            "completedResponseToPreviewsMs": 33.200000000186265,
+            "overlayMs": 5.2999999998137355,
+            "queueMs": 53,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.29999999981374,
+            "clickToPreviewsMs": 194.40000000037253,
+            "clickToSpeechDispatchMs": 158.5,
+            "sampleFetchMs": 2.800000000745058,
+            "sessionMs": 3.900000000372529,
+            "submitMs": 5.5,
+            "pollHttpMs": 6.5,
+            "completedResponseToPreviewsMs": 40.799999999813735,
+            "overlayMs": 3.2000000001862645,
+            "queueMs": 72,
+            "workerMs": 36
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.09999999962747,
+            "clickToPreviewsMs": 180.29999999981374,
+            "clickToSpeechDispatchMs": 155.59999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 5.099999999627471,
+            "submitMs": 7.1000000005587935,
+            "pollHttpMs": 11,
+            "completedResponseToPreviewsMs": 35.200000000186265,
+            "overlayMs": 8.5,
+            "queueMs": 3,
+            "workerMs": 34
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164.20000000018626,
+            "clickToPreviewsMs": 180.5,
+            "clickToSpeechDispatchMs": 155.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 5.900000000372529,
+            "submitMs": 7,
+            "pollHttpMs": 11.799999998882413,
+            "completedResponseToPreviewsMs": 35.200000000186265,
+            "overlayMs": 7.7000000001862645,
+            "queueMs": 41,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164,
+            "clickToPreviewsMs": 180.29999999981374,
+            "clickToSpeechDispatchMs": 158.40000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 6.2999999998137355,
+            "submitMs": 8.200000000186265,
+            "pollHttpMs": 10.999999999068677,
+            "completedResponseToPreviewsMs": 29.299999999813735,
+            "overlayMs": 5,
+            "queueMs": 74,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.90000000037253,
+            "clickToPreviewsMs": 195.09999999962747,
+            "clickToSpeechDispatchMs": 163,
+            "sampleFetchMs": 2.7000000001862645,
+            "sessionMs": 5.1000000005587935,
+            "submitMs": 13.700000000186265,
+            "pollHttpMs": 7.099999999627471,
+            "completedResponseToPreviewsMs": 39.09999999962747,
+            "overlayMs": 5.3999999994412065,
+            "queueMs": 83,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.70000000018626,
+            "clickToPreviewsMs": 195.09999999962747,
+            "clickToSpeechDispatchMs": 163.5,
+            "sampleFetchMs": null,
+            "sessionMs": 5.7999999998137355,
+            "submitMs": 13,
+            "pollHttpMs": 7.2999999998137355,
+            "completedResponseToPreviewsMs": 38.799999999813735,
+            "overlayMs": 5.300000000745058,
+            "queueMs": 52,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.70000000018626,
+            "clickToPreviewsMs": 179,
+            "clickToSpeechDispatchMs": 152.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7000000001862645,
+            "submitMs": 5.2000000001862645,
+            "pollHttpMs": 8.299999999813735,
+            "completedResponseToPreviewsMs": 33.700000000186265,
+            "overlayMs": 4.7000000001862645,
+            "queueMs": 3,
+            "workerMs": 38
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.59999999962747,
+            "clickToPreviewsMs": 194.8999999994412,
+            "clickToSpeechDispatchMs": 162.09999999962747,
+            "sampleFetchMs": null,
+            "sessionMs": 6.7999999998137355,
+            "submitMs": 11.700000000186265,
+            "pollHttpMs": 7.6000000005587935,
+            "completedResponseToPreviewsMs": 38.89999999944121,
+            "overlayMs": 3.8999999994412065,
+            "queueMs": 22,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164,
+            "clickToPreviewsMs": 180.1000000005588,
+            "clickToSpeechDispatchMs": 157.6000000005588,
+            "sampleFetchMs": 3.2000000001862645,
+            "sessionMs": 4.599999999627471,
+            "submitMs": 6.5,
+            "pollHttpMs": 9.899999999441206,
+            "completedResponseToPreviewsMs": 28.300000000745058,
+            "overlayMs": 4.2000000001862645,
+            "queueMs": 42,
+            "workerMs": 31
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.8999999994412,
+            "clickToPreviewsMs": 194.69999999925494,
+            "clickToSpeechDispatchMs": 168.29999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 5.5,
+            "submitMs": 6.6000000005587935,
+            "pollHttpMs": 12,
+            "completedResponseToPreviewsMs": 33.799999999813735,
+            "overlayMs": 5,
+            "queueMs": 94,
+            "workerMs": 34
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.1000000005588,
+            "clickToPreviewsMs": 178.5,
+            "clickToSpeechDispatchMs": 154.90000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 4.7999999998137355,
+            "submitMs": 6.2999999998137355,
+            "pollHttpMs": 11.200000001117587,
+            "completedResponseToPreviewsMs": 31.399999999441206,
+            "overlayMs": 5,
+            "queueMs": 60,
+            "workerMs": 31
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 164,
+            "clickToPreviewsMs": 180,
+            "clickToSpeechDispatchMs": 157.5,
+            "sampleFetchMs": null,
+            "sessionMs": 5.2999999998137355,
+            "submitMs": 6.400000000372529,
+            "pollHttpMs": 9.400000000372529,
+            "completedResponseToPreviewsMs": 28.299999999813735,
+            "overlayMs": 3.5,
+            "queueMs": 3,
+            "workerMs": 36
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 3,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 297.59999999962747,
+            "clickToPreviewsMs": 312.5,
+            "clickToSpeechDispatchMs": 281.79999999981374,
+            "sampleFetchMs": 3,
+            "sessionMs": 4.900000000372529,
+            "submitMs": 12.5,
+            "pollHttpMs": 15.700000000186265,
+            "completedResponseToPreviewsMs": 35.59999999962747,
+            "overlayMs": 3,
+            "queueMs": 113,
+            "workerMs": 46
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 179,
+            "clickToPreviewsMs": 212.5,
+            "clickToSpeechDispatchMs": 179.90000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 6.2000000001862645,
+            "submitMs": 10.099999999627471,
+            "pollHttpMs": 9,
+            "completedResponseToPreviewsMs": 43.09999999962747,
+            "overlayMs": 8,
+            "queueMs": 45,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 179.09999999962747,
+            "clickToPreviewsMs": 212.79999999981374,
+            "clickToSpeechDispatchMs": 179.79999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 5.7000000001862645,
+            "submitMs": 10.600000000558794,
+            "pollHttpMs": 10.200000000186265,
+            "completedResponseToPreviewsMs": 42.89999999944121,
+            "overlayMs": 7.699999999254942,
+            "queueMs": 6,
+            "workerMs": 36
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162,
+            "clickToPreviewsMs": 195.5,
+            "clickToSpeechDispatchMs": 166.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 6.5,
+            "submitMs": 11.800000000745058,
+            "pollHttpMs": 11.200000000186265,
+            "completedResponseToPreviewsMs": 38.09999999962747,
+            "overlayMs": 5.900000000372529,
+            "queueMs": 76,
+            "workerMs": 34
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 175.90000000037253,
+            "clickToPreviewsMs": 192.1000000005588,
+            "clickToSpeechDispatchMs": 165.80000000074506,
+            "sampleFetchMs": 5.7999999998137355,
+            "sessionMs": 9.400000000372529,
+            "submitMs": 7.099999999627471,
+            "pollHttpMs": 5.900000001303852,
+            "completedResponseToPreviewsMs": 34,
+            "overlayMs": 5.5,
+            "queueMs": 77,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.70000000018626,
+            "clickToPreviewsMs": 194.8999999994412,
+            "clickToSpeechDispatchMs": 171,
+            "sampleFetchMs": null,
+            "sessionMs": 5.2999999998137355,
+            "submitMs": 9.099999999627471,
+            "pollHttpMs": 9.899999999441206,
+            "completedResponseToPreviewsMs": 31.09999999962747,
+            "overlayMs": 5.599999999627471,
+            "queueMs": 5,
+            "workerMs": 37
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.70000000018626,
+            "clickToPreviewsMs": 194.70000000018626,
+            "clickToSpeechDispatchMs": 170.90000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 6.400000000372529,
+            "submitMs": 9.399999999441206,
+            "pollHttpMs": 8.200000000186265,
+            "completedResponseToPreviewsMs": 31.5,
+            "overlayMs": 6,
+            "queueMs": 44,
+            "workerMs": 31
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 179.20000000018626,
+            "clickToPreviewsMs": 195.20000000018626,
+            "clickToSpeechDispatchMs": 171.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 6.099999999627471,
+            "submitMs": 11.200000000186265,
+            "pollHttpMs": 8.999999999068677,
+            "completedResponseToPreviewsMs": 31.200000000186265,
+            "overlayMs": 4.800000000745058,
+            "queueMs": 77,
+            "workerMs": 26
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.20000000018626,
+            "clickToPreviewsMs": 211.1000000005588,
+            "clickToSpeechDispatchMs": 173.1000000005588,
+            "sampleFetchMs": 3.300000000745058,
+            "sessionMs": 4.099999999627471,
+            "submitMs": 10.300000000745058,
+            "pollHttpMs": 8.799999999813735,
+            "completedResponseToPreviewsMs": 43.700000000186265,
+            "overlayMs": 3.900000000372529,
+            "queueMs": 76,
+            "workerMs": 27
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 163.6000000005588,
+            "clickToPreviewsMs": 196.90000000037253,
+            "clickToSpeechDispatchMs": 164.70000000018626,
+            "sampleFetchMs": null,
+            "sessionMs": 5.8999999994412065,
+            "submitMs": 8.299999999813735,
+            "pollHttpMs": 8.700000000186265,
+            "completedResponseToPreviewsMs": 41.200000000186265,
+            "overlayMs": 7.2999999998137355,
+            "queueMs": 45,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 161.59999999962747,
+            "clickToPreviewsMs": 194.8999999994412,
+            "clickToSpeechDispatchMs": 162.79999999981374,
+            "sampleFetchMs": null,
+            "sessionMs": 5.2000000001862645,
+            "submitMs": 8.299999999813735,
+            "pollHttpMs": 9.399999999441206,
+            "completedResponseToPreviewsMs": 41,
+            "overlayMs": 7.3999999994412065,
+            "queueMs": 4,
+            "workerMs": 39
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.40000000037253,
+            "clickToPreviewsMs": 194.5,
+            "clickToSpeechDispatchMs": 172.90000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 5.8999999994412065,
+            "submitMs": 11.200000000186265,
+            "pollHttpMs": 8.900000000372529,
+            "completedResponseToPreviewsMs": 26.699999999254942,
+            "overlayMs": 3.2999999998137355,
+            "queueMs": 106,
+            "workerMs": 30
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.70000000018626,
+            "clickToPreviewsMs": 195.20000000018626,
+            "clickToSpeechDispatchMs": 169.90000000037253,
+            "sampleFetchMs": 3.400000000372529,
+            "sessionMs": 3.300000000745058,
+            "submitMs": 13.5,
+            "pollHttpMs": 7.6000000005587935,
+            "completedResponseToPreviewsMs": 32.09999999962747,
+            "overlayMs": 4.699999999254942,
+            "queueMs": 105,
+            "workerMs": 29
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.40000000037253,
+            "clickToPreviewsMs": 178.5,
+            "clickToSpeechDispatchMs": 155.1000000005588,
+            "sampleFetchMs": null,
+            "sessionMs": 5.5,
+            "submitMs": 8.800000000745058,
+            "pollHttpMs": 10.700000000186265,
+            "completedResponseToPreviewsMs": 29.5,
+            "overlayMs": 4.7000000001862645,
+            "queueMs": 74,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 162.70000000018626,
+            "clickToPreviewsMs": 178.79999999981374,
+            "clickToSpeechDispatchMs": 155.5,
+            "sampleFetchMs": null,
+            "sessionMs": 6,
+            "submitMs": 7.6000000005587935,
+            "pollHttpMs": 9.999999999068677,
+            "completedResponseToPreviewsMs": 29.700000000186265,
+            "overlayMs": 4.7000000001862645,
+            "queueMs": 40,
+            "workerMs": 32
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 179.20000000018626,
+            "clickToPreviewsMs": 195.79999999981374,
+            "clickToSpeechDispatchMs": 170.5,
+            "sampleFetchMs": null,
+            "sessionMs": 4.900000000372529,
+            "submitMs": 7.7000000001862645,
+            "pollHttpMs": 8.600000000558794,
+            "completedResponseToPreviewsMs": 32.39999999944121,
+            "overlayMs": 4.5,
+            "queueMs": 4,
+            "workerMs": 35
+          }
+        },
+        {
+          "fixture": "sample_pool_table1.jpg",
+          "source": "simulated",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-left pocket. Aim at the marked aim point; cut about 1 degree. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 390,
+            "height": 378
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 177.29999999981374,
+            "clickToPreviewsMs": 210.09999999962747,
+            "clickToSpeechDispatchMs": 173.69999999925494,
+            "sampleFetchMs": 3.2000000001862645,
+            "sessionMs": 3.7999999998137355,
+            "submitMs": 7.8999999994412065,
+            "pollHttpMs": 10.099999999627471,
+            "completedResponseToPreviewsMs": 43.40000000037253,
+            "overlayMs": 5,
+            "queueMs": 47,
+            "workerMs": 28
+          }
+        },
+        {
+          "fixture": "sample-small.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #2 to top-right pocket. Aim at the marked aim point; cut about 35 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 293,
+            "height": 284
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 178.70000000018626,
+            "clickToPreviewsMs": 211.5,
+            "clickToSpeechDispatchMs": 175,
+            "sampleFetchMs": null,
+            "sessionMs": 5.2999999998137355,
+            "submitMs": 7.300000000745058,
+            "pollHttpMs": 10.100000000558794,
+            "completedResponseToPreviewsMs": 43.19999999925494,
+            "overlayMs": 5.2999999998137355,
+            "queueMs": 3,
+            "workerMs": 41
+          }
+        },
+        {
+          "fixture": "sample-large.jpg",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #1 to top-right pocket. Aim at the marked aim point; cut about 8 degrees. Controlled speed.",
+          "polls": 3,
+          "original": {
+            "width": 585,
+            "height": 567
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 294.79999999981374,
+            "clickToPreviewsMs": 327.70000000018626,
+            "clickToSpeechDispatchMs": 297.40000000037253,
+            "sampleFetchMs": null,
+            "sessionMs": 6.300000000745058,
+            "submitMs": 12,
+            "pollHttpMs": 13.299999999813735,
+            "completedResponseToPreviewsMs": 36.40000000037253,
+            "overlayMs": 3.5,
+            "queueMs": 110,
+            "workerMs": 33
+          }
+        },
+        {
+          "fixture": "synthetic-table.png",
+          "source": "upload",
+          "outcome": "recommendation",
+          "advice": "Pot ball #0 to top-middle pocket. Aim at the marked aim point; cut about 18 degrees. Controlled speed.",
+          "polls": 2,
+          "original": {
+            "width": 1064,
+            "height": 552
+          },
+          "overlay": {
+            "width": 1024,
+            "height": 512
+          },
+          "timings": {
+            "clickToAdviceMs": 160.3999999994412,
+            "clickToPreviewsMs": 193.29999999981374,
+            "clickToSpeechDispatchMs": 157,
+            "sampleFetchMs": null,
+            "sessionMs": 6.400000000372529,
+            "submitMs": 9.100000000558794,
+            "pollHttpMs": 9.000000000931323,
+            "completedResponseToPreviewsMs": 41.700000000186265,
+            "overlayMs": 3.2999999998137355,
+            "queueMs": 78,
+            "workerMs": 29
+          }
+        }
+      ]
+    }
+  ]
+}
