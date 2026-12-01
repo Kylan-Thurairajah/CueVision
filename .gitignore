@@ -17,3 +17,9 @@ cookies.json
 /legacy/messenger/images/
 /result.json
 /overlay.png
+
+# Local plans, AWS demo settings, and device credentials
+/.cuevision-local/
+/.agents/
+/.codex/
+/.aws/
