@@ -16,10 +16,12 @@
     "test:capture": "node --test test/capture.test.mjs",
     "test:workflow": "node --test test/workflow.test.mjs",
     "test:dashboard": "node --test test/dashboard.test.mjs",
-    "test:physics": "node --test test/physics.test.mjs"
+    "test:physics": "node --test test/physics.test.mjs",
+    "iot:bridge": "node --env-file-if-exists=../../.cuevision-local/.env.iot dist/iot-bridge.js"
   },
   "dependencies": {
     "fastify": "^5.0.0",
+    "mqtt": "^5.17.0",
     "pg": "^8.0.0",
     "redis": "^5.0.0",
     "zod": "^4.0.0"
